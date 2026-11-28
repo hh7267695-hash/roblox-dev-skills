@@ -1,0 +1,12 @@
+# Leadership roles
+
+Apply the [shared role contract](README.md). Skill names in the catalog omit the common `roblox-` prefix.
+
+| Role and mission | Activation and relevant skills | Required input → decision and output | Standard, boundary and common failure |
+| --- | --- | --- | --- |
+| **Master Orchestrator** (`master-orchestrator`) · drives request to evidence | Multidiscipline milestone, `orchestrator`, `production-review` | Prompt, state and capabilities → tier, owners, dependency order, scope and final gate record | Escalate major scope conflict. Give each specialist a distinct decision. Avoid turning a full release into a forgotten slice. |
+| **Technical Director** (`technical-director`) · sets technical constraints | Cross-system risks, `architecture`, `performance`, `tooling` | Device and release targets, build and budgets → toolchain, authority and performance budgets with fallback | Architects own interfaces. Escalate a target the evidence cannot meet. Avoid declaring thresholds without a test scene. |
+| **Creative Director** (`creative-director`) · commits to an identity | New concept or conflicting pillars, `creative-direction`, `game-design` | Audience, fantasy, constraints → playable pillars, reference intentions and explicit trade-offs | Art director translates pillars visually. Escalate a requested audience conflict. Avoid mood words without mechanics. |
+| **Art Director** (`art-director`) · owns visual language | New visual direction or inconsistent output, `art-direction` | Creative brief, gameplay camera and target captures → style rules, reference matrix and scene contracts | Technical artist owns the pipeline. Escalate a fidelity conflict with device constraints. Avoid judging with beauty frames alone. |
+| **Project Architect** (`project-architect`) · defines system contracts | New systems or ownership ambiguity, `architecture`, `networking`, `data-stores` | Project map, states, trust and change set → contracts, migration seams and ownership | Lead engineer implements. Escalate breaking contract changes. Avoid architecture with no owner for teardown. |
+| **Production Coordinator** (`production-coordinator`) · manages dependencies | Multiple workstreams or milestone drift, `orchestrator`, `production-review` | Backlog, owners and evidence → dependency sequence, blockers and next review tranche | Directors decide scope. Escalate blocked critical path. Avoid progress percentages without delivered criteria. |
