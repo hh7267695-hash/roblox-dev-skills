@@ -1,0 +1,44 @@
+# Mesh production and handoff
+
+## Establish scale and model family
+
+Measure actual interaction dimensions in studs and set a datum such as floor level, kit corner, hinge axis, axle center, root joint, or grip. Export a calibration object once per project setting, then inspect scale, orientation, pivot and known opening width in the destination. Record the unit scale, up and forward conventions, and the target importer settings. Avoid a model that relies on an unexplained manual scale correction.
+
+| Asset type | Modeling priority | Typical split |
+| --- | --- | --- |
+| Architecture and modular kits | Repeating bay, clean corners and intersections, floor height, credible structure and maintainable utilities | Separate functional doors, stairs, railings and intersections. Keep compatible origins and dimensions. Use repeated trim sheets and test a corner, cap, threshold and elevation change together. |
+| Hard-surface prop, appliance or machinery | Convincing assembly, thickness, manufactured bevels, grip and service features | Keep hinged, sliding, interchangeable or rotating pieces independent. Use bevel highlights at visible edges. Bake panel wear and fine fasteners where the silhouette stays unchanged. |
+| Furniture and fixtures | Human dimensions, comfortable clearance, material transitions and believable load paths | Reuse hardware and profiles, separate moving parts and create cheap support collision around stable, usable surfaces. |
+| Vehicle | Wheelbase, clearance, observable suspension movement, recognizable proportions | Articulated tire, wheel, steering, body and door components share a naming and pivot contract with the physics owner. Use profile geometry where replay and chase cameras see it. |
+| Game-fiction equipment and viewmodels | Silhouette, grip, readable moving parts, hand clearance and close perspective | Share attachment transforms and motion samples with first- and third-person systems. Prioritize the surfaces in view and keep visual geometry independent from game hit detection. |
+| Creature or character | Primary silhouette, body balance, joint arcs and material regions that survive gameplay distance | Sculpt or model the large forms, retopologize around articulating regions, prepare a deform rig, then run pose checks before adding costly close-up detail. |
+| Distant dressing | Large reads, overlap, occluding profile and material continuity | Use cheaper topology and sizes. Author useful distant variants only when depth, silhouette, measured cost or streaming requires them. |
+
+## Geometry, shading and topology
+
+- Build primary masses with the gameplay camera in mind. Compare front, side, three-quarter and silhouette views before committing small details. Keep support geometry near curves, joints and corner highlights. Remove internal or obscured faces when they have no visible, collision, or deforming purpose.
+- Keep editable high-resolution or modifier source when it pays off. For hard surfaces, isolate mirroring and boolean operations, then bevel chosen edges enough to cast intentional highlights. Fix polygon flow and normals before applying a global smoothing or weighted-normal remedy.
+- For organic topology, follow shoulders, hips, mouth corners and primary bend loops. Keep poles and long thin triangles away from critical deformation. Sculpt or high-poly meshes are source detail. Derive a lower complexity mesh whose silhouette, normals and rigging remain stable.
+- Clean isolated vertices, accidental duplicate faces, reversed normals, unintended non-manifold edges, zero-area faces and intersecting surfaces. Intentional open surfaces are a conscious requirement with a tested material or backface behavior. Check a low grazing angle for floating props, seams and coplanar layers before solving with post-processing.
+- Stabilize triangulation of the exported or baked mesh and inspect the final index and material splits. Hard edges, UV splits and material boundaries can increase exported vertex counts. Use the current mesh import limit and the separate stricter requirements for avatar categories. Set a lower project budget according to screen coverage, active copies, skinning and material cost.
+- UV unwrap using meaningful seams and a scale checker. Allocate texels based on gameplay distance and shared scale. Leave padding for smaller mips, orient wood, fabric and trim direction, and isolate unique lettering or asymmetric wear from mirrored islands. Bake normals against the intended final topology and inspect low-angle lighting. Route texture specifics to `roblox-materials`.
+
+## Rig and deformation
+
+Select the rig for the actual asset type. An in-experience creature, an R15 avatar, a dynamic head and a layered accessory have distinct hierarchy and validation requirements. Preserve an editable control rig and export a clean deform skeleton. Normalize weights, respect the documented four-influence maximum per vertex, avoid root influences according to the general specification, and keep deliberately rigid regions assigned to the correct moving joints.
+
+Pose-test the elbows, hips, jaw, shoulders, volume at bend limits, asymmetry and two interactions that bring equipment close to the body. Diagnose collapse with a clean rest transform and a single-joint pose before repainting broad regions. Look for vertices that follow the wrong limb, loose attachments, clipping at animation extremes, and mirrored weights assigned to a same-side joint. Plan joints and skinning for platform-supported facial motion where required. Roblox's avatar dynamic head pipeline uses joint-driven FACS data. Follow the specialized Avatar or Marketplace specifications when relevant.
+
+## Export, import and collision verification
+
+1. Choose FBX, glTF/GLB, or OBJ by the actual data required. Roblox's Importer documents FBX and glTF for broader material, hierarchy and rig data, and OBJ for basic mesh use. Inspect the different glTF versus FBX object hierarchies if downstream code assumes child names or structure.
+2. For Blender FBX, start from the official Roblox export guide and calibrate size using FBX Unit Scale. Export only intended objects. If embedding assigned textures, follow the copy/embed workflow. Disable unwanted leaf bones and only include baked keys for intentional animation. Separate clips where the Roblox animation import workflow requires them.
+3. Inspect the import preview's warnings and object tree. Confirm a known size, forward direction, root rest behavior, local pivots and attachments, intended child names, color/normal/roughness/metalness assignments, and expected visual scale. An accepted importer result alone cannot demonstrate these properties.
+4. Prefer `Box` or `Hull` collision where shape and interaction allow it. Use the simplest fidelity or explicit proxy that preserves contacts, recesses and openings players actually use. Review navigation and ray selection as well as movement. Use precise convex decomposition only after checking behavior and cost. It remains an approximation.
+5. Start with automatic or performance-oriented render fidelity where the scene permits it. Inspect transitions in motion and choose explicit higher fidelity only where it materially improves silhouette or readability. Compare a repeat-heavy view and a close view to protect the device budget.
+
+For future review, save an orthographic silhouette lineup, oblique shaded views, a UV checker view, import settings and evidence of collision on the gameplay route. For rigs, include neutral and extreme poses, plus hand and accessory contacts. A reproducible defect record should identify the exact source and export version, view, and required behavior.
+
+Official references checked 2026-11-29. [Roblox mesh specifications](https://create.roblox.com/docs/art/modeling/specifications) · [Roblox Blender workflow and scale](https://create.roblox.com/docs/art/blender) · [FBX export settings](https://create.roblox.com/docs/art/modeling/export-requirements) · [Importer](https://create.roblox.com/docs/studio/importer) · [Meshes and collision fidelity](https://create.roblox.com/docs/parts/meshes) · [Artist onboarding](https://create.roblox.com/docs/onboarding/artists) · [Dynamic heads](https://create.roblox.com/docs/avatar/dynamic-heads) · [Blender's bevel source](https://raw.githubusercontent.com/blender/blender/main/source/blender/modifiers/intern/MOD_bevel.cc) · [Blender's unwrap source](https://raw.githubusercontent.com/blender/blender/main/source/blender/editors/uvedit/uvedit_unwrap_ops.cc)
+
+Blender's HTML manual was unavailable through the research browser. Blender-specific export settings here use Roblox's official workflow, supplemented by Blender's official source for modeling concepts. Match any version-sensitive UI or automation to the target installation before future execution.

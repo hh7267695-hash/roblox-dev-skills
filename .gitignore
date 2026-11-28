@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+__pycache__/
+.claude/settings.local.json
+.claude/skills/roblox-*/
+!.claude/skills/roblox-orchestrator/

@@ -1,0 +1,53 @@
+# Player flows and Roblox UI implementation
+
+## Start with decisions per screen
+
+| Surface | Essential task | Common correction |
+| --- | --- | --- |
+| Main menu | Start or resume a session, access settings and understand any prerequisite | Put the main action in the earliest reading position. Use world or illustrated atmosphere around it. Omit decorative controls and hide unavailable functionality with no player value. |
+| Lobby and character selection | Understand readiness, role or avatar selection, and what is blocking start | Separate local selection from server-confirmed selection and readiness. Give players a useful reason and recovery route when joining fails. |
+| HUD | Read information needed during movement or pressure | Layer attention-critical cues closest to expected gaze and group persistent secondary status at the edges. Use text/icon combinations for urgent state. Avoid obstructing mobile controls or first-person targeting. |
+| Inventory or shop | Identify, compare and act on an item | Explain key attributes, equip/category/filter state, ownership and capacity. Confirm costly actions with the item and price visible. Show server-confirmed outcomes and guard against duplicate input. |
+| Quest log and tutorial | Understand the next action and why it matters | Give in-context instructions and explicit recovery after a failed attempt. Use a persistent objective summary if players may forget it. |
+| Pause and settings | Adjust a value, return safely or exit | Show current setting, meaningful values and immediate feedback. Differentiate a local overlay from any multiplayer session behavior. Use a safe local close or return target. |
+| Loading and transition | Understand whether work is ongoing, recover from failure, or cancel where supported | Show real milestones or an honest indeterminate state. Use genuine progress values only where the underlying operation exposes them. |
+| Death, victory or game-over | Understand the outcome and choose the available next action | Show the relevant cause or score and reset, spectate, replay or exit path. Protect input from accidental immediate re-activation after a transition. |
+| World label or prompt | Identify an available action or actor at a useful distance | Choose `BillboardGui`, `SurfaceGui` or `ProximityPrompt` based on the anchor and interaction. Confirm prompt focus, distance, occlusion and input. Server-side eligibility remains a gameplay decision. |
+
+## Establish a visual and component language
+
+Use typography by role. A title can carry the setting's visual identity. Action labels, body copy, inventory counts and captions need highly legible letterforms and sizes. Compare weight, line length, grouping, alignment, edge contrast and icon comprehension at handheld and TV distances. Use a small spacing scale derived from relationships among contents. Reserve large spacing for separation and tie adjacent labels to their values.
+
+Design buttons through default, hover, pressed, focused, disabled, pending and selected states as relevant. Use visible focus for controller and keyboard navigation. Distinguish disabled reasons with text where useful. Keep status independent of color and contrast sufficient against varying world backgrounds. Rounded edges, gradients, maps, diegetic panels and motion can fit a deliberate style when they support framing and actions. Remove elements that divert attention or duplicate nearby information.
+
+For a typography-led horror warning, preserve a stable spatial position for essential copy, contrast with the darkest and brightest backdrops, and a prominent Continue or settings action. Graphics and jitter can belong to a title, while essential labels and captions retain steady typography. For a busy simulator management screen, favor stable comparison rows, state-specific feedback and controller reachability over ornamental effects.
+
+Use simple reusable component code and design tokens when their number justifies it. Roblox's documented stylesheet implementation includes `StyleSheet`, rules, tokens and `StyleLink`. Existing projects may apply style through their current component library. Verify feature availability and keep authoritative game-state transitions separate from the styling layer.
+
+## Layout, input and lifecycle
+
+- Separate interactive `ScreenGui` layers from full-bleed decorative layers. Leave important controls inside `CoreUISafeInsets` for Roblox UI and device cutouts. Use no insets only for suitable decorative content. Define `DisplayOrder` and modal layering explicitly. Inspect touch buttons, on-screen keyboard and device cutouts in the smallest layout.
+- Combine proportional `UDim2` axes and anchors with fixed spacing and meaningful bounds. Use layout containers to place siblings. Use `UIListLayout` for ordered content, `UIGridLayout` for consistent cells, and flex behavior when variable content or spacing warrants it. Combine wrapped and automatically sized text with deliberate bounds and a scroll path. Avoid conflicting parent and child sizing requirements.
+- Make layout respond to true bottlenecks. A wide inventory can show list and preview side by side, with a detail route and explicit return target on a narrow screen. Choose a breakpoint based on when content clips, touch targets crowd, or the description becomes unreadable. Use aspect-ratio constraints for assets that need geometric fidelity, not for every component.
+- Use `GuiButton.Activated` for suitable user-activated buttons. Adapt prompts when `UserInputService.PreferredInput` changes. Account for mixed input hardware and touch controls rather than inferring one device from historical platform flags. Bind focus, keyboard shortcuts and gameplay input in their intended contexts and handle consumed input appropriately.
+- When opening a modal, give controller input an appropriate initial selectable element, define neighbors or a selection group where helpful, and keep focus inside. When closing it, restore focus to the prior control if still valid. If a list row disappears, put focus on a valid adjacent row or a defined fallback, and scroll to keep it visible.
+- Treat loading, empty, pending, failure, disabled and ready as route or component states. Request actions once, correlate late responses with the relevant operation, and annotate optimistic labels where appropriate. Display actual server state for owned inventory, purchases, quests and lobby membership. Close a route and remove its event listeners without invalidating a confirmed game action.
+- Make presentation transitions interruptible. Prefer short, understandable transitions. Honor `GuiService.ReducedMotionEnabled` with reduced translation, fade, or immediate state updates and account for enabled states changing. Investigate `CanvasGroup` clip and texture behavior before using it over large dynamic trees. Avoid updating static UI or reconstructing large lists every frame.
+
+A typical confirmed action flows from client input to pending UI, an authority request, validated server state, and a narrow state update received by the client. Keep explicit timeout or recovery state. Reopen the view from the authoritative snapshot and render each row from its stable data key, especially when asynchronous icon loads or list filtering may change row identity.
+
+## Accessibility and localization
+
+1. Read `GuiService.PreferredTextSize`, `PreferredTransparency` and `ReducedMotionEnabled` where applicable. Roblox documents that `TextScaled` bypasses the preferred text size. Bound layouts should handle wrapping and resizing, including larger settings and long translations.
+2. Use meaningful text, icons and actionable labels. Communicate danger or state changes with multiple channels. Avoid requiring fine aiming, drag or hover as the sole means to perform an essential UI action. Provide a reachable alternative and confirm focus visibility.
+3. Localize whole messages with placeholders for dynamic data. Avoid constructing sentences from fragments with language-dependent word order. Check long strings, glyph coverage, numerical formatting, captions and unwelcome truncation. Apply formatting through a deliberate rich-text localization workflow where necessary.
+4. Present captions for meaningful audio and provide settings or controls for discomfort-inducing presentation when relevant. Ensure the settings are reachable before the first relevant effect and stay effective in the HUD, cinematic and restart paths.
+
+## Verify and repair
+
+- Document a walkthrough for the shortest task completion, a failed attempt and recovery, arrival from a different screen, and closing or changing input mid-flow. Record which screens and device constraints were checked. Verify the button result against state evidence.
+- On touch, cover common aspect ratios, cutouts, the software keyboard and one-handed reach where feasible. On controller, check first focus, all directional transitions, scroll, modal closure and reconnect. On desktop, check mouse, keyboard and high or narrow window sizes.
+- If labels overlap, inspect parent size, wrapping, minimum and maximum constraint, text preference and translation, then adjust layout before shrinking. If a focus ring disappears, inspect clipping, modal state and actual `SelectedObject` before restyling.
+- If a screen feels noisy, group actions by priority, remove repeated labels and reserve high contrast for action and feedback. Compare before/after frames and run the same task sequence. A polished static image is evidence of styling and layout only.
+
+Official references checked 2026-11-29. [Roblox UI and UX design](https://create.roblox.com/docs/production/game-design/ui-ux-design) · [On-screen UI containers](https://create.roblox.com/docs/ui/on-screen-containers) · [ScreenGui API](https://create.roblox.com/docs/reference/engine/classes/ScreenGui) · [List and flex layouts](https://create.roblox.com/docs/ui/list-flex-layouts) · [GuiButton API](https://create.roblox.com/docs/reference/engine/classes/GuiButton) · [GuiObject navigation](https://create.roblox.com/docs/reference/engine/classes/GuiObject) · [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService) · [Input](https://create.roblox.com/docs/input) · [UI styling](https://create.roblox.com/docs/ui/styling) · [Accessibility guidelines](https://create.roblox.com/docs/production/publishing/accessibility) · [Dynamic localization](https://create.roblox.com/docs/production/localization/translate-dynamic-content) · [Rich text](https://create.roblox.com/docs/ui/rich-text) · [CanvasGroup](https://create.roblox.com/docs/reference/engine/classes/CanvasGroup)
