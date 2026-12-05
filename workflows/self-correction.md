@@ -10,4 +10,6 @@
 
 Open the current `PROJECT_STATE.md` first and follow only entries that affect the current request. Keep decisions durable in `DECISIONS.md`, replay instructions and interim workarounds in `KNOWN_ISSUES.md`, needed skills in `SKILL_USAGE.md`, and reviewed evidence in `QUALITY_REPORT.md`. Capture shipped behavior and migration notes in `CHANGELOG.md`. Archive superseded details with the applicable issue or project history if needed.
 
+Records are a cache, not truth. Before acting on an entry, compare its revision or date with the current source. If the files it describes changed, recheck the specific claim instead of rereading the whole project. Keep `ART_BIBLE.md`, `ASSET_REGISTRY.md` and `CAPABILITIES.md` alongside the state file when the project produces assets or uses generative tools. Never copy conversation transcripts into records.
+
 [Templates](../templates/README.md)

@@ -8,3 +8,8 @@ Copy the records relevant to a future game's workflow. Blank fields intentionall
 - [SKILL_USAGE.md](SKILL_USAGE.md) records routing, ownership and knowledge used.
 - [QUALITY_REPORT.md](QUALITY_REPORT.md) captures gate outcomes and evidence.
 - [CHANGELOG.md](CHANGELOG.md) records player-facing and operational changes.
+- [ART_BIBLE.md](ART_BIBLE.md) fixes the checkable visual rules.
+- [ASSET_REGISTRY.md](ASSET_REGISTRY.md) prevents regenerating or duplicating assets.
+- [CAPABILITIES.md](CAPABILITIES.md) records which tools were verified, with cost class and date.
+
+Keep every record short and current. Each entry names the revision or date it was true for. When the source it describes changes, recheck the entry before relying on it.

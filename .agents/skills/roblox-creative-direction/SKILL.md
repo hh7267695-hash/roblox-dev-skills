@@ -13,4 +13,4 @@ Derive decisions from the player's experience, the requested scope, and availabl
 4. Create visual rules for silhouette, materials, color and value, composition, light motivation, UI hierarchy, typography, and detail density. Show how they carry across near and distant camera views, graphics tiers, and contrast settings.
 5. Share a short brief with discipline owners. Require future evidence from the intended view and input, with one representative scene or interaction as the first proof point for the direction.
 
-For rules, example decisions, and visual review, read [direction decisions](references/direction-decisions.md). For mechanic balance use [game design](../roblox-game-design/SKILL.md). For room layout and traversal use [level design](../roblox-level-design/SKILL.md).
+For rules, example decisions, and visual review, read [direction decisions](references/direction-decisions.md). When a concept or mechanic feels generic, or original ideas are requested, read [ideation methods](references/ideation.md). For mechanic balance use [game design](../roblox-game-design/SKILL.md). For room layout and traversal use [level design](../roblox-level-design/SKILL.md).

@@ -5,3 +5,10 @@
 - Introduced the shared Agent Skills library, master orchestrator, routing and specialist roles.
 - Added horror and genre handbooks, technical integration guides, evidence-based quality gates and continuity templates.
 - Documented Codex discovery and Claude Code setup with a manual-reading fallback.
+- Added `roblox-image-generation` with prompt craft and verified Roblox image specifications, and the Concept Artist role.
+- Added image and screenshot analysis, art bible and style profiles to art direction, and ideation methods to creative direction.
+- Added advanced Luau and spatial math references, gameplay camera systems, procedural level generation, and economy, monetization, analytics and live operations guidance.
+- Added ECO, SMART and ULTIMATE execution modes with token, context, agent and asset efficiency rules.
+- Added the fifteen-category quality scorecard and engineering, interface and reporting rows to the Anti-AI-Slop handbook.
+- Added generative tool integration with capability classification, plus art bible, asset registry and capabilities templates.
+- Added the benchmark harness with a reproducible cooldown fixture, `scripts/check_library.py` with a context budget estimate, `scripts/check_image.py`, `scripts/compare_runs.py` and `scripts/install_skills.py`.

@@ -1,6 +1,6 @@
 # Roblox Dev Skills
 
-Roblox Dev Skills turns a short development brief into a scoped production workflow. It gives coding agents focused Roblox engineering, design and art guidance, with explicit ownership and evidence for judging the result. The library indexes 207 competencies across 29 reusable skills and defines 52 specialist roles. It includes eight native profiles per supported client for frequent delegation tasks.
+Roblox Dev Skills turns a short development brief into a scoped production workflow. It gives coding agents focused Roblox engineering, design and art guidance, with explicit ownership and evidence for judging the result. The library indexes 244 competencies across 30 reusable skills and defines 53 specialist roles. It includes eight native profiles per supported client for frequent delegation tasks.
 
 ## Start with a prompt
 
@@ -16,17 +16,23 @@ Open this repository in Codex or Claude Code and identify the Roblox project you
 
 > Review my round system for disconnect and reconnect failures, and show the evidence required before release.
 
-The orchestrator determines the delivery tier, selects skills by dependency, establishes an observable gameplay target and assigns ownership. Narrow work can start directly with a specialist skill. Tool access, resources and the requested scope determine what a session can deliver and verify. [Skill routing](orchestration/routing.md) [Specialist roles](agents/README.md)
+> ECO mode: fix the double-fire bug in my cooldown module.
+
+> Generate a consistent inventory icon set for my low-poly adventure game, using the art bible.
+
+The orchestrator picks an execution mode, determines the delivery tier, selects skills by dependency, establishes an observable gameplay target and assigns ownership. Narrow work can start directly with a specialist skill. Tool access, resources and the requested scope determine what a session can deliver and verify. [Skill routing](orchestration/routing.md) [Specialist roles](agents/README.md)
 
 ## Expertise
 
-- **Engineering**. Strict Luau, DataModel and game architecture, networking, security, persistence, performance, NPC AI, physics, vehicles, combat and animation integration.
-- **Design**. Creative direction, loops, progression, genre-specific standards, spatial design, racing, first-person interaction, cinematics and UI.
+- **Engineering**. Strict Luau, advanced types, Parallel Luau, memory ownership, vector, CFrame and quaternion math, spatial algorithms, DataModel and game architecture, networking, security, persistence, performance, NPC AI, physics, vehicles, combat and animation integration.
+- **Design**. Creative direction and ideation, loops, progression, economy, ethical monetization, analytics and live ops, genre-specific standards, spatial and procedural design, racing, cameras, first-person interaction, cinematics and UI.
+- **Images and visual intelligence**. Capability-aware image generation for concept art, textures, PBR sources, icons, thumbnails, skyboxes, flipbooks and masks, with Roblox image specifications. Art-director analysis of references and Studio screenshots, art bibles and style profiles.
 - **Production art and audio**. Art direction, supported lighting and effects, PBR, mesh and rig preparation, asset interchange, accessibility and spatial sound.
 - **Horror**. Fear and recovery, high-frequency scare design, believable locations, creature presentation, multiplayer scheduling, first-person comfort and fallback presentation.
-- **Quality**. The Anti-AI-Slop correction handbook uses observable symptoms, causes, corrective methods and acceptance evidence. Quality gates cover architecture, code, gameplay, visuals, accessibility, performance, multiplayer and release.
+- **Quality**. The Anti-AI-Slop correction handbook uses observable symptoms, causes, corrective methods and completion evidence, including engineering and reporting failures such as placeholders, fake functionality and fake verification. Quality gates cover each milestone. A fifteen-category scorecard rates craft without averaging and marks anything unobserved as unverified.
+- **Resource efficiency**. ECO, SMART and ULTIMATE execution modes, progressive skill loading, context discipline, agent allocation rules, asset reuse and a benchmark harness that compares runs with and without the library.
 
-[Competency index](docs/competencies.md) · [Anti-AI-Slop handbook](quality/anti-ai-slop.md) · [Quality gates](quality/gates.md)
+[Competency index](docs/competencies.md) · [Execution modes](orchestration/execution-modes.md) · [Anti-AI-Slop handbook](quality/anti-ai-slop.md) · [Quality gates](quality/gates.md) · [Scorecard](quality/scorecard.md)
 
 ## Repository guide
 
@@ -37,10 +43,25 @@ The orchestrator determines the delivery tier, selects skills by dependency, est
 | [Specialist roles](agents/) | Portable expertise contracts and native profile mappings |
 | [Integrations](integrations/) | Codex, Claude Code, Studio MCP, Blender, Rojo and other tooling |
 | [Quality](quality/) and [workflows](workflows/) | Review, debugging, evidence, validation and corrections |
-| [Templates](templates/) | Project state, decisions, issues, skill usage, quality reports and changelog |
+| [Templates](templates/) | Project state, decisions, issues, skill usage, quality reports, art bible, asset registry, capabilities and changelog |
+| [Benchmarks](benchmarks/) and [scripts](scripts/) | Optional efficiency comparison, static library check and skill installer |
 | [Research](docs/research.md) | Technical sources, access limitations and update rules |
 
 Source-only sessions can plan, edit and review files within project permissions. Studio and Blender workflows require separately configured and authorized tools. Runtime, visual quality, client discovery and subagent behavior are recorded as unverified for this library release. The repository's current review is editorial. [Studio MCP](integrations/roblox-studio-mcp.md) [Blender](integrations/blender.md)
+
+## Install and check
+
+No installation is required to use the library inside this checkout. To expose every skill as its own Claude Code command, or to copy the skills into a separate game repository, use the installer. Preview with `--dry-run` first. It requires Python 3.11 or later and only the standard library.
+
+```powershell
+python scripts/install_skills.py --claude
+```
+
+```powershell
+python scripts/install_skills.py --codex --with-shared --target ../my-game --dry-run
+```
+
+Verify the library structure, links, inventory and context budget with `python scripts/check_library.py`. Check a generated or supplied image against its Roblox destination with `python scripts/check_image.py FILE --kind texture --tileable`, which needs Pillow. Generative image, mesh and upload tools are used only when available in your session and approved for their cost. [Generative tools](integrations/generative-tools.md)
 
 ## Contributing
 

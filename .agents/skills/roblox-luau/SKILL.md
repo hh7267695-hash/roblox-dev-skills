@@ -1,6 +1,6 @@
 ---
 name: roblox-luau
-description: Write, debug, or refactor Roblox Luau modules and scripts with strict types, clear interfaces, controlled asynchronous work, and explicit resource lifecycles.
+description: Write, debug, or refactor Roblox Luau modules and scripts with strict types, clear interfaces, controlled asynchronous work, and explicit resource lifecycles. Use also for Parallel Luau, memory leaks, error recovery, vector and CFrame math, quaternions, spatial algorithms and procedural noise.
 ---
 
 # Roblox Luau
@@ -13,6 +13,6 @@ Use this for language-level decisions, ModuleScript contracts, collections, and 
 4. Choose an owner for each connection, task, instance, and registry entry. Check the owner after any yield, including cloud calls, asset loads, and `WaitForChild()`.
 5. Trace failure propagation and cleanup. Preserve public behavior and initialization order through incidental refactors.
 
-Open [types, collections, and scheduling](references/implementation.md) for runtime decoding, async failure handling, data structures, and a review checklist.
+Open [types, collections, and scheduling](references/implementation.md) for runtime decoding, async failure handling, data structures, and a review checklist. Open [advanced Luau](references/advanced-luau.md) for state modeling with types, Parallel Luau, memory ownership, `buffer`, retry and API design. Open [spatial math](references/spatial-math.md) for vectors, CFrames, quaternions, springs, spatial queries, partitioning and procedural noise.
 
 Primary references checked 2026-11-29. [Luau type system](https://luau.org/types/) · [Luau syntax](https://luau.org/syntax/) · [Roblox task library](https://create.roblox.com/docs/reference/engine/libraries/task)

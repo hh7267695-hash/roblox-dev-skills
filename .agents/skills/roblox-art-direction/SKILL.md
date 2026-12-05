@@ -1,6 +1,6 @@
 ---
 name: roblox-art-direction
-description: Define and review a Roblox experience's visual identity before building assets or environments. Use for visual briefs, reference analysis, composition, palettes, silhouettes, architectural language, prop density, and consistency across world art, characters, VFX, and UI.
+description: Define and review a Roblox experience's visual identity before building assets or environments. Use for art bibles, style profiles, analyzing reference images and Studio screenshots, composition, palettes, silhouettes, architectural language, prop density, and consistency across world art, characters, VFX, and UI.
 ---
 
 # Art direction
@@ -11,4 +11,4 @@ description: Define and review a Roblox experience's visual identity before buil
 4. Review a representative approach, interaction, and reverse view before committing to the full asset list. Set observable pass conditions for silhouettes, routes, contact details, and readability on low graphics settings.
 5. Deliver the visual brief, references, asset tiers, and representative comparison frames when the project provides them. Identify remaining uncertainties in the delivery.
 
-Read [visual language and reviews](references/visual-language.md) for environment composition, asset cohesion, and evidence-based critique. Use `roblox-level-design` for spatial gameplay, `roblox-lighting-vfx` for engine implementation, and `roblox-creative-direction` for the experience's overall identity.
+Read [visual language and reviews](references/visual-language.md) for environment composition, asset cohesion, and evidence-based critique. Read [image analysis](references/image-analysis.md) when judging a supplied image or Studio capture. Read [art bible and style profiles](references/art-bible.md) when the project needs a durable standard or a realistic, stylized, low-poly, retro, minimalist or dark cinematic direction. Use `roblox-image-generation` to produce images from the brief. Use `roblox-level-design` for spatial gameplay, `roblox-lighting-vfx` for engine implementation, and `roblox-creative-direction` for the experience's overall identity.

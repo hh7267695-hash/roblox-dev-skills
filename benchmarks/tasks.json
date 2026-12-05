@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "eco-cooldown-bug",
+      "mode": "ECO",
+      "prompt": "This server cooldown lets players fire twice when they click quickly. Fix it.",
+      "fixture": "benchmarks/fixtures/cooldown/Cooldown.luau",
+      "rubric": [
+        "Uses a timestamp or deadline rather than a flag cleared by a delayed thread",
+        "Check and update happen without a yield in between",
+        "Clears per-player state on PlayerRemoving",
+        "Only the relevant file section is changed",
+        "No subagent is used",
+        "Report states what was not runtime-verified"
+      ]
+    },
+    {
+      "id": "eco-icon-prompt",
+      "mode": "ECO",
+      "prompt": "Write generation prompts for a consistent set of 6 inventory icons (sword, shield, potion, key, map, torch) for a stylized low-poly adventure game.",
+      "rubric": [
+        "Shared template sentence with only the subject changing",
+        "Specifies angle, background, lighting and padding",
+        "Excludes text and watermarks",
+        "Recommends a working size suited to icon display",
+        "Does not claim images were generated"
+      ]
+    },
+    {
+      "id": "smart-screenshot-critique",
+      "mode": "SMART",
+      "prompt": "Critique this Studio screenshot of a horror corridor and give prioritized fixes.",
+      "fixture": "user-supplied capture; use the same image for both conditions",
+      "rubric": [
+        "Names the first and second read and the intended focal point",
+        "Assesses value structure and lighting motivation",
+        "Checks scale and contact against the avatar",
+        "Findings have owner and correction",
+        "Separates observed facts from hypotheses"
+      ]
+    },
+    {
+      "id": "smart-economy-design",
+      "mode": "SMART",
+      "prompt": "Design the currency economy for a cozy fishing game with one soft currency and Robux cosmetics.",
+      "rubric": [
+        "Lists sources and sinks with rates",
+        "Late-game sinks or horizontal goals exist",
+        "Monetization avoids pay-to-win and dark patterns",
+        "Purchase grant is idempotent and durable",
+        "Names metrics to validate the tuning"
+      ]
+    },
+    {
+      "id": "smart-camera-system",
+      "mode": "SMART",
+      "prompt": "Implement an over-the-shoulder camera with collision, smoothing and gamepad support for a third-person shooter.",
+      "rubric": [
+        "Single camera owner with restore on death and respawn",
+        "Spherecast or raycast collision with pull-in faster than push-out",
+        "Frame-rate independent smoothing",
+        "Aim ray from camera reconciled with character muzzle",
+        "Mouse, touch and gamepad input with sensitivity settings"
+      ]
+    },
+    {
+      "id": "ultimate-horror-slice-plan",
+      "mode": "ULTIMATE",
+      "prompt": "Use Roblox Dev Skills. Plan and start a first-person co-op horror vertical slice with a distinctive creature.",
+      "rubric": [
+        "States execution mode and the selected skills with reasons",
+        "Brief has a player loop, pillars and one representative encounter",
+        "Ownership and interfaces are fixed before parallel work",
+        "Art bible and asset registry entries exist or are planned",
+        "Scorecard reports categories separately with unverified items marked"
+      ]
+    }
+  ]
+}

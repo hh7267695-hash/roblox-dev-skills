@@ -55,7 +55,7 @@ Place the Codex entry in the trusted project's `.codex/config.toml` or the Claud
 
 The official plugin also documents variant capabilities such as `generate_texture`, `generate_scene`, `generate_avatar`, `auto_setup_avatar`, `segment_mesh`, `store_image`, `upload_image`, `subagent`, `open_cloud_invoke`, `create_skill` and `edit_skill`. Their presence and parameters depend on the current client and Studio build. Roblox Creator Hub also lists `submit_feedback`; that transmits a report and requires authorization under the applicable session rules. [Roblox tool inventories](https://create.roblox.com/docs/studio/mcp) [Plugin tool inventory](https://github.com/Roblox/roblox-studio-agent-plugin#usage)
 
-Open Cloud operations use separate per-game permissions. Understand the target experience, asset owner, allowed folder and scopes. An authorized asset import may upload content to the account and create a permanent asset. A connected server alone does not establish those permissions. [Open Cloud and asset import](https://create.roblox.com/docs/studio/mcp-open-cloud)
+Use [generative tools](generative-tools.md) to classify generation and upload tools by cost and side effect before calling them. Open Cloud operations use separate per-game permissions. Understand the target experience, asset owner, allowed folder and scopes. An authorized asset import may upload content to the account and create a permanent asset. A connected server alone does not establish those permissions. [Open Cloud and asset import](https://create.roblox.com/docs/studio/mcp-open-cloud)
 
 ## Authorized iteration and recovery
 

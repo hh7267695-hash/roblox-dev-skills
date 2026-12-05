@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Roblox Dev Skills benchmark run",
+  "type": "object",
+  "required": ["task_id", "condition", "run", "client", "model", "library_revision", "metrics", "quality"],
+  "properties": {
+    "task_id": { "type": "string" },
+    "condition": { "enum": ["baseline", "skills"] },
+    "run": { "type": "integer", "minimum": 1 },
+    "date": { "type": "string" },
+    "client": { "type": "string" },
+    "model": { "type": "string" },
+    "effort": { "type": ["string", "null"] },
+    "library_revision": { "type": ["string", "null"] },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "input_tokens": { "type": ["integer", "null"] },
+        "output_tokens": { "type": ["integer", "null"] },
+        "tool_calls": { "type": ["integer", "null"] },
+        "agent_calls": { "type": ["integer", "null"] },
+        "files_read": { "type": ["integer", "null"] },
+        "repeated_file_reads": { "type": ["integer", "null"] },
+        "external_api_calls": { "type": ["integer", "null"] },
+        "asset_generation_calls": { "type": ["integer", "null"] },
+        "duration_seconds": { "type": ["number", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "measured_by": { "type": "string" },
+    "quality": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "grader": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "enum": ["pass", "fail", "unverified"] }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

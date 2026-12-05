@@ -6,4 +6,6 @@ For Roblox project work, start with `roblox-orchestrator` when the user asks to 
 
 Find the actual game project and its authoritative source before writing. Preserve its instructions and scope. Use the [role catalog](agents/README.md) for bounded specialist briefs and the [quality gates](quality/gates.md) for the evidence needed at handoff.
 
-Treat tool availability, connection, authorization and verification as separate facts. Mark claims with evidence from the target project and stop before external actions that the user has not authorized.
+Pick the cheapest sufficient [execution mode](orchestration/execution-modes.md) (ECO, SMART or ULTIMATE) unless the user names one. Load skills and references progressively and avoid subagents for simple work.
+
+Treat tool availability, connection, authorization and verification as separate facts. Never present an image, asset or test result that was not actually produced. Mark claims with evidence from the target project and stop before external actions that the user has not authorized.

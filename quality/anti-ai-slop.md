@@ -20,4 +20,28 @@ Evaluate whether observed choices serve the player and the declared art directio
 | Unbalanced or incomplete gameplay | An optimal action eliminates trade-offs, or normal failure breaks progression. | Trace the full loop. Change one reward, cost or recovery variable at a time. Test common, dominant and failure paths before adding more content. | Gameplay evidence shows intended counterplay and reliable recovery across representative players and conditions. |
 | Fake buttons, progress, features or results | A surface advances without confirmed state, or a report claims a runtime check from authored source. | Tie UI state to real operation lifecycle. Use indeterminate status where work has no reliable fraction, supply retry/error feedback and label milestone evidence. | Observe success, delay and failure on the real entrypoint. Reports link to available evidence and state gaps. |
 
+## Interface, feel and progression
+
+| Visible symptom | Likely cause and recognition | Prevention and correction | Done when |
+| --- | --- | --- | --- |
+| Generic AI interface: gradients, glows, glass cards everywhere | Decoration chosen before the game's visual language. Effects applied to every element equally | Remove effects that carry no state or hierarchy. Keep at most one emphasis treatment, defined in the art bible | Each remaining effect maps to a meaning, such as selected, danger or reward |
+| Poor typography or weak hierarchy | Too many sizes and weights, centered everything, low contrast | Use a type scale with three to four steps, one alignment grid and contrast checked at minimum resolution | A grayscale capture shows one clear primary action per screen |
+| Inconsistent scale | Assets authored without an avatar reference | Place an avatar in every kit review. Fix door, step and prop dimensions from metrics | Lineup capture shows plausible scale across assets |
+| Randomly placed assets | Scatter tools without purpose rules | Place by room purpose and use. Cluster near activity, leave rest areas | A reviewer can explain why each cluster exists |
+| Unresponsive controls | Input waits on server round trip, no buffering, animation locks | Predict presentation locally, buffer inputs, shorten lockouts, confirm authoritative results | Input-to-feedback under one frame of presentation in a capture, authoritative result reconciled |
+| Poor player feedback | Actions change state silently | Pair every meaningful action with visual, audio and haptic or UI feedback scaled to its importance | A muted capture and an unlit capture each still show the outcome |
+| Boring progression | Numbers increase without new decisions | Give tiers new options, rules or goals. Add mastery and horizontal goals | Playtesters name what changes at the next tier |
+
+## Engineering and reporting
+
+| Visible symptom | Likely cause and recognition | Prevention and correction | Done when |
+| --- | --- | --- | --- |
+| Unnecessary abstraction | Managers, factories or class layers wrapping one call site | Inline until a second real use appears. Keep modules small and direct | Every abstraction has at least two callers or isolates a real boundary |
+| Placeholder implementation | `TODO`, stub returns, `print("not implemented")`, mock data in a shipped path | Implement the path or remove the entry point and report it as missing | Search for stubs in changed files returns none in shipped paths |
+| Fake functionality | UI or API reports success without performing the operation | Tie success to the confirmed result of the real operation | Failure is observable and recoverable in a test or capture |
+| Hardcoded temporary solution | Magic IDs, coordinates or timing values scattered in logic | Move to named, typed configuration with an owner | Values live in one definition module and are referenced by name |
+| Duplicated code | Copy-pasted handlers differing by a constant | Extract a function parameterized by the difference after the second duplicate | One implementation, covered by the existing callers |
+| Fake verification | Report claims tests, runtime or visual checks that did not run | Report only executed checks with their output. Mark the rest `Unverified` | Every claim in the report links to evidence or is labeled unverified |
+| Documentation padding | Long summaries repeating the diff, generic advice, marketing tone | State decision, evidence and gaps. Delete sentences that would apply to any project | Each paragraph contains a project-specific fact or decision |
+
 Take one change at a time when investigating causes. Freeze capture settings, inspect the feature under its intended viewing conditions, and recheck the adjacent behavior that originally made the problem easy to miss. [Visual review](visual-review.md)

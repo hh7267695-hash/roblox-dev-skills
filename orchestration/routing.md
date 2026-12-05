@@ -1,12 +1,12 @@
 # Skill routing
 
-Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout. With a manually copied bundle, resolve it in the destination skill root. Open the primary skill for the requested outcome first. Add a companion when the stated dependency is in scope or its evidence is needed.
+Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout. With a manually copied bundle, resolve it in the destination skill root. Open the primary skill for the requested outcome first. Add a companion when the stated dependency is in scope or its evidence is needed. Choose the execution mode with [execution modes](execution-modes.md) and load no skill the mode does not need.
 
 | Request or risk | Primary skill | Companion trigger or exclusion |
 | --- | --- | --- |
 | Short broad prompt, cross-discipline work, production rescue | `roblox-orchestrator` | Skip for a narrow specialist-only change |
-| Original premise, tone, audience and thematic identity | `roblox-creative-direction` | `roblox-art-direction` for visual language |
-| Core loops, progression, economy balance, narrative, genres | `roblox-game-design` | `roblox-data-stores` for durable economy or progression |
+| Original premise, tone, audience, ideation and thematic identity | `roblox-creative-direction` | `roblox-art-direction` for visual language |
+| Core loops, progression, economy balance, monetization, analytics, live ops, narrative, genres | `roblox-game-design` | `roblox-data-stores` for durable economy or progression, `roblox-security` for receipts |
 | Routes, encounters, authored or procedural space | `roblox-level-design` | `roblox-modeling` for authored meshes, `roblox-npc-ai` for traversal |
 | Horror tone, pacing, authored jumpscares and suspense | `roblox-horror-design` | `roblox-horror-director` when encounters adapt or synchronize |
 | Encounter scheduling, repetition, multiplayer scare cues | `roblox-horror-director` | `roblox-networking` for shared state, `roblox-first-person` for local camera |
@@ -14,7 +14,7 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 | Bodycam, viewmodels, first-person motion and input comfort | `roblox-first-person` | `roblox-cinematics` for sequence-level direction |
 | Cutscenes, menu scenes, shot sequencing, skip and recovery | `roblox-cinematics` | `roblox-ui` for actionable menu states |
 | Laps, checkpoints, racing balance and track validation | `roblox-racing` | `roblox-physics` for chassis and ownership |
-| Strict Luau, runtime lifecycle, abstractions and diagnostics | `roblox-luau` | `roblox-architecture` for multiple systems or lifecycles |
+| Strict Luau, runtime lifecycle, concurrency, memory, spatial math and algorithms | `roblox-luau` | `roblox-architecture` for multiple systems or lifecycles |
 | DataModel, service boundaries, project layout and dependencies | `roblox-architecture` | `roblox-tooling` for source ownership and sync |
 | Replication, remotes, parties, matches, reconnect and teleports | `roblox-networking` | `roblox-security` for client intent and authority |
 | Trust boundaries, input, account data and dependency risk | `roblox-security` | Defensive work only. Add `roblox-data-stores` for durable mutations |
@@ -22,16 +22,17 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 | Device budgets, profiling, leaks and quality tiers | `roblox-performance` | Add whoever owns the measured bottleneck |
 | NPC senses, AI state, navigation and pursuit | `roblox-npc-ai` | Director chooses encounter eligibility, NPC owns behavior |
 | Vehicles, constraints, physics ownership and spatial queries | `roblox-physics` | `roblox-combat` for game damage rules |
-| Character lifecycle, state, rig and animation playback | `roblox-characters-animation` | `roblox-first-person` for local camera ownership |
+| Character lifecycle, state, rig, animation playback and gameplay cameras | `roblox-characters-animation` | `roblox-first-person` for first-person camera ownership |
 | Fictional attacks, hits, abilities and combat feedback | `roblox-combat` | `roblox-security` and `roblox-networking` for multiplayer |
-| Visual language, composition, palette, credible construction and set dressing | `roblox-art-direction` | `roblox-lighting-vfx` for scene implementation, `roblox-level-design` when layout or encounter flow changes |
+| Visual language, art bible, image and screenshot analysis, composition, palette and set dressing | `roblox-art-direction` | `roblox-lighting-vfx` for scene implementation, `roblox-level-design` when layout or encounter flow changes |
+| Concept art, textures, icons, thumbnails, skyboxes, sprite sheets, masks or any generated image | `roblox-image-generation` | `roblox-art-direction` when no art bible exists, `roblox-materials` to apply PBR maps |
 | Lighting, atmosphere, weather, post FX and render tiers | `roblox-lighting-vfx` | `roblox-performance` if device limits affect the look |
 | SurfaceAppearance, MaterialVariant, PBR and map diagnosis | `roblox-materials` | `roblox-modeling` for UV geometry |
 | Mesh authoring, UVs, pivots, rigs, collision and LOD prep | `roblox-modeling` | `roblox-asset-pipeline` for handoff and import |
 | Asset provenance, mesh/animation import, integration and QA | `roblox-asset-pipeline` | `roblox-tooling` if Studio or Blender access is changing |
 | Spatial audio, mix, cue libraries, music and accessibility | `roblox-audio` | `roblox-horror-design` for authored scare pacing |
 | HUD, menu, input, settings, localization and UI accessibility | `roblox-ui` | `roblox-art-direction` if designing a new visual language |
-| Studio MCP, Rojo, Blender, CLI, source and release workflows | `roblox-tooling` | `roblox-asset-pipeline` for individual asset interchange |
+| Studio MCP, Rojo, Blender, CLI, generative tools, source and release workflows | `roblox-tooling` | `roblox-asset-pipeline` for individual asset interchange |
 | Independent release, visual, gameplay or cross-domain review | `roblox-production-review` | Load the owner's detail only for findings being assessed |
 
 ## Worked routing decisions
@@ -39,6 +40,7 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 - **Realistic multiplayer horror with frequent jumpscares.** Establish creative direction, level loop, horror pacing, architecture and client authority first. Add director, NPC, first-person, creature, animation, modeling, materials, lighting, audio and UI where the representative sequence needs each. Security and performance define constraints as contracts are fixed. Review layout, encounter, connection, reduced-intensity mode and device presentation against the same build.
 - **Realistic multiplayer racing.** Establish racing rules, vehicle physics, networking and track readability before detail art. Add modeling, materials, camera, audio and HUD once car scale, route and ownership are stable. Validate latency and legitimate finish, then visual and mobile budgets.
 - **A migration loses an inventory item after reconnect.** Start with data stores. Add networking only if the repro crosses server handoff and production review when an independent signoff is required.
+- **Make an inventory icon set.** Start with image generation. Add art direction only if no art bible or icon rules exist. ECO mode when a style already exists.
 - **A specific screen fails on gamepad.** Start with UI. Open design and art skills only if the requested behavior changes information hierarchy or visual language.
 
 When discovery is missing, ask the agent in the prompt to read the orchestrator by path and use this table. A catalog entry is a lookup hint and supplies no executable privileges.

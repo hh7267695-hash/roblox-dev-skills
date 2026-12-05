@@ -1,0 +1,27 @@
+{
+  "task_id": "eco-cooldown-bug",
+  "condition": "skills",
+  "run": 1,
+  "date": "YYYY-MM-DD",
+  "client": "Claude Code",
+  "model": "model id as shown by the client",
+  "effort": null,
+  "library_revision": null,
+  "metrics": {
+    "input_tokens": null,
+    "output_tokens": null,
+    "tool_calls": null,
+    "agent_calls": null,
+    "files_read": null,
+    "repeated_file_reads": null,
+    "external_api_calls": null,
+    "asset_generation_calls": null,
+    "duration_seconds": null
+  },
+  "measured_by": "Describe the source of each recorded number. Leave unmeasured values null.",
+  "quality": {
+    "grader": "independent reviewer",
+    "items": ["unverified", "unverified", "unverified", "unverified", "unverified"]
+  },
+  "notes": "Example only. compare_runs.py ignores files whose name contains 'example'."
+}
