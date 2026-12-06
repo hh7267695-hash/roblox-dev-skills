@@ -14,4 +14,5 @@
 - Added `roblox-testing` with test patterns, a modeling scale and audit reference, and a direct-entry fast path in routing.
 - Added dependency-free Luau examples (validators, token bucket, migrations, spring) with standalone tests and a CI workflow for `luau-analyze` and `luau`.
 - Added `scripts/economy_pacing.py` with an example model, a review gate (confidence check, severity, false-alarm catalogue) and an invariant card template that is reread after context compaction.
+- Added `roblox-building` with parametric door, stair and table builders that return testable part specs, a spec audit, an idempotent Studio applier (authored, not run in Studio), detail tiers, a capture protocol and a tabletop reference.
 - Added the benchmark harness with a reproducible cooldown fixture, `scripts/check_library.py` with a context budget estimate, `scripts/check_image.py`, `scripts/compare_runs.py` and `scripts/install_skills.py`.

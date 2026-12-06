@@ -1,6 +1,6 @@
 # Roblox Dev Skills
 
-Roblox Dev Skills turns a short development brief into a scoped production workflow. It gives coding agents focused Roblox engineering, design and art guidance, with explicit ownership and evidence for judging the result. The library indexes 252 competencies across 31 reusable skills and defines 53 specialist roles. It includes eight native profiles per supported client for frequent delegation tasks.
+Roblox Dev Skills turns a short development brief into a scoped production workflow. It gives coding agents focused Roblox engineering, design and art guidance, with explicit ownership and evidence for judging the result. The library indexes 261 competencies across 32 reusable skills and defines 53 specialist roles. It includes eight native profiles per supported client for frequent delegation tasks.
 
 ## Start with a prompt
 
@@ -27,6 +27,7 @@ The orchestrator picks an execution mode, determines the delivery tier, selects 
 - **Engineering**. Strict Luau, advanced types, Parallel Luau, memory ownership, vector, CFrame and quaternion math, spatial algorithms, DataModel and game architecture, networking, security, persistence, performance, NPC AI, physics, vehicles, combat and animation integration.
 - **Design**. Creative direction and ideation, loops, progression, economy, ethical monetization, analytics and live ops, genre-specific standards, spatial and procedural design, racing, cameras, first-person interaction, cinematics and UI.
 - **Images and visual intelligence**. Capability-aware image generation for concept art, textures, PBR sources, icons, thumbnails, skyboxes, flipbooks and masks, with Roblox image specifications. Art-director analysis of references and Studio screenshots, art bibles and style profiles.
+- **Building**. Parametric part builders for doors, stairs, furniture and board-game sets that return testable specs, an idempotent Studio applier, detail tiers, a static build audit and a three-capture review.
 - **Production art and audio**. Art direction, supported lighting and effects, PBR, mesh and rig preparation, asset interchange, accessibility and spatial sound.
 - **Horror**. Fear and recovery, high-frequency scare design, believable locations, creature presentation, multiplayer scheduling, first-person comfort and fallback presentation.
 - **Quality**. The Anti-AI-Slop correction handbook uses observable symptoms, causes, corrective methods and completion evidence, including engineering and reporting failures such as placeholders, fake functionality and fake verification. Quality gates cover each milestone. A fifteen-category scorecard rates craft without averaging and marks anything unobserved as unverified.
@@ -44,7 +45,7 @@ The orchestrator picks an execution mode, determines the delivery tier, selects 
 | [Integrations](integrations/) | Codex, Claude Code, Studio MCP, Blender, Rojo and other tooling |
 | [Quality](quality/) and [workflows](workflows/) | Review gate, debugging, evidence, validation and corrections |
 | [Templates](templates/) | Project state, decisions, issues, skill usage, quality reports, art bible, asset registry, capabilities and changelog |
-| [Examples](examples/) and [tests](tests/) | Dependency-free Luau modules for validation, rate limiting, migrations and motion, with standalone tests and CI |
+| [Examples](examples/) and [tests](tests/) | Dependency-free Luau modules for validation, rate limiting, migrations, motion and parametric building, with standalone tests and CI |
 | [Benchmarks](benchmarks/) and [scripts](scripts/) | Optional efficiency comparison, static library check and skill installer |
 | [Research](docs/research.md) | Technical sources, access limitations and update rules |
 

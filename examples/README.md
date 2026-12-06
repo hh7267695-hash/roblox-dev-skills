@@ -9,10 +9,20 @@ Small, dependency-free Luau modules that show the library's rules as running cod
 | [Migrations](pure-core/Migrations.luau) | Versioned profile migration that refuses newer or malformed data and never mutates its input | `roblox-data-stores` |
 | [Motion](pure-core/Motion.luau) | Exact critically damped spring and frame-rate independent smoothing | `roblox-luau`, `roblox-characters-animation` |
 
+The `building/` folder holds parametric part builders that return plain specs, so their geometry is tested without Studio:
+
+| Module | Shows | Skill |
+| --- | --- | --- |
+| [Spec](building/Spec.luau) | Part spec type, bounds and a static audit for duplicates, tiny, invalid and default-named parts | `roblox-building` |
+| [Door](building/Door.luau) | Frame, leaf, hinges and handles, hinge axis for animation, parameter validation | `roblox-building` |
+| [Stairs](building/Stairs.luau) | Equal risers from a total rise, the 2 x riser + tread comfort rule, sloped stringers and rails | `roblox-building` |
+| [DiningTable](building/DiningTable.luau) | Top, legs and aprons that meet exactly, fit checks | `roblox-building` |
+| [Apply](building/studio/Apply.luau) | Studio-only idempotent applier. Needs the Roblox API, so it is not analyzed by CI and has not been run in Studio | `roblox-building` |
+
 Tests live in [tests/run.luau](../tests/run.luau). With the Luau CLI installed, run them from the repository root:
 
 ```powershell
-luau-analyze examples/pure-core/*.luau tests/run.luau
+luau-analyze examples/pure-core/*.luau examples/building/*.luau tests/run.luau
 luau tests/run.luau
 ```
 

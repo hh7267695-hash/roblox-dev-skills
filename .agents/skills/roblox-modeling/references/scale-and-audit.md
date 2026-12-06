@@ -1,6 +1,6 @@
 # Scale planning and build audit
 
-Read this when building from primitives or modular kits in Studio, or when scale looks wrong. Wrong scale is the most common reason a build reads as a gray block.
+Read this when building from primitives or modular kits in Studio, or when scale looks wrong. For parametric generators of doors, stairs and furniture, continue in `roblox-building`. Wrong scale is the most common reason a build reads as a gray block.
 
 ## Choose and record a scale
 

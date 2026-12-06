@@ -31,6 +31,7 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 | Lighting, atmosphere, weather, post FX and render tiers | `roblox-lighting-vfx` | `roblox-performance` if device limits affect the look |
 | SurfaceAppearance, MaterialVariant, PBR and map diagnosis | `roblox-materials` | `roblox-modeling` for UV geometry |
 | Mesh authoring, UVs, pivots, rigs, collision and LOD prep | `roblox-modeling` | `roblox-asset-pipeline` for handoff and import |
+| Part-built props, furniture, doors, stairs, rooms, chess or okey sets, parametric generators and build audits | `roblox-building` | `roblox-modeling` for Blender meshes, `roblox-level-design` for layout, `roblox-testing` for new builder specs |
 | Asset provenance, mesh/animation import, integration and QA | `roblox-asset-pipeline` | `roblox-tooling` if Studio or Blender access is changing |
 | Spatial audio, mix, cue libraries, music and accessibility | `roblox-audio` | `roblox-horror-design` for authored scare pacing |
 | HUD, menu, input, settings, localization and UI accessibility | `roblox-ui` | `roblox-art-direction` if designing a new visual language |
