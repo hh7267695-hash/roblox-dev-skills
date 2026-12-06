@@ -13,6 +13,6 @@ Choose this for data that must survive a session, concurrent writers, lost progr
 - Track revisions in memory, batch dirty saves, stagger autosaves, budget cloud calls, and coordinate leave and shutdown through one finalizer. Keep retry deadlines bounded.
 - Plan recovery and privacy before shipping: make receipts idempotent, version schema changes, isolate test data, and document every store that contains user-associated data.
 
-Open [profile lifecycle and recovery](references/profiles.md) for store selection, session fencing, receipt semantics, migration, budget management, and future validation.
+A pure migration module with tests is in [examples](../../../examples/README.md). Open [profile lifecycle and recovery](references/profiles.md) for store selection, session fencing, receipt semantics, migration, budget management, and future validation.
 
 Primary references checked 2026-11-29. [Data stores](https://create.roblox.com/docs/cloud-services/data-stores) · [Request limits](https://create.roblox.com/docs/cloud-services/data-stores/error-codes-and-limits) · [Player data and purchases](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing)

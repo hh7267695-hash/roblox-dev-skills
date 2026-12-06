@@ -11,4 +11,4 @@ description: Plan and produce Roblox-ready 3D meshes. Use for props, architectur
 4. Choose the import format and asset-type requirements. Generate a verified size and orientation reference before batch export. Check imported pivots, attachments, skeleton, surface maps and deliberately chosen collision.
 5. Hand off the editable source, versioned export, inspection views and import settings. Distinguish source validation, import validation and in-context visual or physics evidence.
 
-Read [mesh production and handoff](references/mesh-production.md). Use `roblox-asset-pipeline` for rights, inventory and import ownership, `roblox-materials` for maps, `roblox-characters-animation` for runtime playback, and `roblox-physics` for interaction behavior.
+Read [mesh production and handoff](references/mesh-production.md). Read [scale and audit](references/scale-and-audit.md) when building from primitives or kits, or when scale looks wrong. Use `roblox-asset-pipeline` for rights, inventory and import ownership, `roblox-materials` for maps, `roblox-characters-animation` for runtime playback, and `roblox-physics` for interaction behavior.

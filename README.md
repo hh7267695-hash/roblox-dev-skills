@@ -1,6 +1,6 @@
 # Roblox Dev Skills
 
-Roblox Dev Skills turns a short development brief into a scoped production workflow. It gives coding agents focused Roblox engineering, design and art guidance, with explicit ownership and evidence for judging the result. The library indexes 244 competencies across 30 reusable skills and defines 53 specialist roles. It includes eight native profiles per supported client for frequent delegation tasks.
+Roblox Dev Skills turns a short development brief into a scoped production workflow. It gives coding agents focused Roblox engineering, design and art guidance, with explicit ownership and evidence for judging the result. The library indexes 252 competencies across 31 reusable skills and defines 53 specialist roles. It includes eight native profiles per supported client for frequent delegation tasks.
 
 ## Start with a prompt
 
@@ -44,10 +44,11 @@ The orchestrator picks an execution mode, determines the delivery tier, selects 
 | [Integrations](integrations/) | Codex, Claude Code, Studio MCP, Blender, Rojo and other tooling |
 | [Quality](quality/) and [workflows](workflows/) | Review, debugging, evidence, validation and corrections |
 | [Templates](templates/) | Project state, decisions, issues, skill usage, quality reports, art bible, asset registry, capabilities and changelog |
+| [Examples](examples/) and [tests](tests/) | Dependency-free Luau modules for validation, rate limiting, migrations and motion, with standalone tests and CI |
 | [Benchmarks](benchmarks/) and [scripts](scripts/) | Optional efficiency comparison, static library check and skill installer |
 | [Research](docs/research.md) | Technical sources, access limitations and update rules |
 
-Source-only sessions can plan, edit and review files within project permissions. Studio and Blender workflows require separately configured and authorized tools. Runtime, visual quality, client discovery and subagent behavior are recorded as unverified for this library release. The repository's current review is editorial. [Studio MCP](integrations/roblox-studio-mcp.md) [Blender](integrations/blender.md)
+Source-only sessions can plan, edit and review files within project permissions. Studio and Blender workflows require separately configured and authorized tools. Runtime, visual quality, client discovery and subagent behavior are recorded as unverified for this library release. The example Luau modules are checked by the CI workflow, not by a local run in the authoring session. The repository's current review is editorial. [Studio MCP](integrations/roblox-studio-mcp.md) [Blender](integrations/blender.md)
 
 ## Install and check
 
@@ -61,7 +62,7 @@ python scripts/install_skills.py --claude
 python scripts/install_skills.py --codex --with-shared --target ../my-game --dry-run
 ```
 
-Verify the library structure, links, inventory and context budget with `python scripts/check_library.py`. Check a generated or supplied image against its Roblox destination with `python scripts/check_image.py FILE --kind texture --tileable`, which needs Pillow. Generative image, mesh and upload tools are used only when available in your session and approved for their cost. [Generative tools](integrations/generative-tools.md)
+Verify the library structure, links, inventory and context budget with `python scripts/check_library.py`. With the Luau CLI installed, `luau tests/run.luau` runs the example tests. Check a generated or supplied image against its Roblox destination with `python scripts/check_image.py FILE --kind texture --tileable`, which needs Pillow. Generative image, mesh and upload tools are used only when available in your session and approved for their cost. [Generative tools](integrations/generative-tools.md)
 
 ## Contributing
 

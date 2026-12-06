@@ -2,6 +2,8 @@
 
 Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout. With a manually copied bundle, resolve it in the destination skill root. Open the primary skill for the requested outcome first. Add a companion when the stated dependency is in scope or its evidence is needed. Choose the execution mode with [execution modes](execution-modes.md) and load no skill the mode does not need.
 
+**Fast path.** A request that names one discipline goes straight to that row's skill. Skip the orchestrator, intake and scorecard, read the skill's `SKILL.md`, and open a reference only when its stated condition applies. Examples: "fix this cooldown bug" opens `roblox-luau`, "make 6 icons" opens `roblox-image-generation`, "add specs for this module" opens `roblox-testing`.
+
 | Request or risk | Primary skill | Companion trigger or exclusion |
 | --- | --- | --- |
 | Short broad prompt, cross-discipline work, production rescue | `roblox-orchestrator` | Skip for a narrow specialist-only change |
@@ -33,6 +35,7 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 | Spatial audio, mix, cue libraries, music and accessibility | `roblox-audio` | `roblox-horror-design` for authored scare pacing |
 | HUD, menu, input, settings, localization and UI accessibility | `roblox-ui` | `roblox-art-direction` if designing a new visual language |
 | Studio MCP, Rojo, Blender, CLI, generative tools, source and release workflows | `roblox-tooling` | `roblox-asset-pipeline` for individual asset interchange |
+| Unit tests, QA cheat remotes, bug reproduction, multi-client test plans | `roblox-testing` | `roblox-production-review` for independent signoff, `roblox-performance` for measurement |
 | Independent release, visual, gameplay or cross-domain review | `roblox-production-review` | Load the owner's detail only for findings being assessed |
 
 ## Worked routing decisions

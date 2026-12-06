@@ -32,6 +32,7 @@ Each row identifies the primary skill and the professional competencies it teach
 | [Asset pipeline](../.agents/skills/roblox-asset-pipeline/SKILL.md) | Rights and provenance · Safe intake · Geometry and texture interchange · Skin and clip transfer · Target import and reimport · Asset dependency IDs · Approval and QA |
 | [Audio](../.agents/skills/roblox-audio/SKILL.md) | Audio graph choice · Spatial cue placement · Attenuation and occlusion · Sound groups and buses · Footstep/material Foley · Adaptive music · Mix and accessibility |
 | [UI](../.agents/skills/roblox-ui/SKILL.md) | Visual hierarchy · Responsive layout and safe areas · Type and localization · Touch/controller focus · Loading and error states · Interaction motion · Accessibility controls |
+| [Testing](../.agents/skills/roblox-testing/SKILL.md) | Pure-core design · Injected time and randomness · Boundary and hostile-input specs · Runner selection · Gated QA commands · Bug reproduction · Multi-client test matrix · Evidence reporting |
 | [Tooling](../.agents/skills/roblox-tooling/SKILL.md) | Capability discovery · Studio MCP matching and mode selection · Git and Rojo source ownership · Static tool selection · Blender pipeline · Versioned release evidence · Generative tool classification |
 | [Production review](../.agents/skills/roblox-production-review/SKILL.md) | Evidence levels · Root cause review · Screenshot and motion inspection · Independent review · Accessibility acceptance · Regression control · Release readiness · Non-compensatory quality scorecard |
 
