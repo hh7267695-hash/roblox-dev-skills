@@ -13,3 +13,5 @@ Select the racing fantasy first. A sim-inspired road race rewards line choice an
 4. Compare results by input, route, vehicle, assist class and conditions before tuning. A competitive route needs multiple plausible lines or a clear skill challenge. A novice route needs readable corrections and a recoverable loss of control.
 
 For recorded acceptance, require one clean lap, invalid-path and reset handling, a side-by-side result under lag, and a timing readout on every supported input.
+
+Tested building blocks: [checkpoint and lap validation](../../../examples/genres/Checkpoints.luau) and [vehicle dynamics in SI units](../../../examples/genres/Vehicle.luau). See [genre blueprints](../../../orchestration/genre-blueprints.md).

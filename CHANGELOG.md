@@ -15,4 +15,5 @@
 - Added dependency-free Luau examples (validators, token bucket, migrations, spring) with standalone tests and a CI workflow for `luau-analyze` and `luau`.
 - Added `scripts/economy_pacing.py` with an example model, a review gate (confidence check, severity, false-alarm catalogue) and an invariant card template that is reread after context compaction.
 - Added `roblox-building` with parametric door, stair and table builders that return testable part specs, a spec audit, an idempotent Studio applier (run once in Studio 0.749: three objects built, audit clean, rerun idempotent), detail tiers, a capture protocol and a tabletop reference.
+- Added genre blueprints (obby with admin panel, realistic horror, formula-style racing, economy games) and tested cores for checkpoints and laps, admin commands, a horror director and vehicle dynamics.
 - Added the benchmark harness with a reproducible cooldown fixture, `scripts/check_library.py` with a context budget estimate, `scripts/check_image.py`, `scripts/compare_runs.py` and `scripts/install_skills.py`.

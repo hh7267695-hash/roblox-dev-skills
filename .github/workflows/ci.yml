@@ -31,6 +31,6 @@ jobs:
           chmod +x luau luau-analyze
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Analyze strict modules
-        run: luau-analyze examples/pure-core/*.luau examples/building/*.luau tests/run.luau
+        run: luau-analyze examples/pure-core/*.luau examples/building/*.luau examples/genres/*.luau tests/run.luau
       - name: Run tests
         run: luau tests/run.luau

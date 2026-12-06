@@ -10,6 +10,10 @@ local Spec = require("../examples/building/Spec")
 local Door = require("../examples/building/Door")
 local Stairs = require("../examples/building/Stairs")
 local DiningTable = require("../examples/building/DiningTable")
+local Checkpoints = require("../examples/genres/Checkpoints")
+local Admin = require("../examples/genres/Admin")
+local Director = require("../examples/genres/Director")
+local Vehicle = require("../examples/genres/Vehicle")
 
 local failures = 0
 local checks = 0
@@ -116,11 +120,12 @@ end
 check("one large step equals many small steps", math.abs(bigX - smallX) < 1e-9 and math.abs(bigV - smallV) < 1e-9)
 check("smoothing alpha is in (0, 1)", Motion.smoothingAlpha(10, 1 / 60) > 0 and Motion.smoothingAlpha(10, 1 / 60) < 1)
 
--- Building: Spec, Door, Stairs, DiningTable
 local function near(a: number, b: number): boolean
 	return math.abs(a - b) < 1e-6
 end
 
+-- Building: Spec, Door, Stairs, DiningTable
+do
 local u = Spec.DEFAULT_STUDS_PER_CM
 check("studsPerCm from avatar", near(Spec.studsPerCm(5.5, 154), 5.5 / 154))
 check("isPositive rejects NaN, inf, zero, string", not Spec.isPositive(nan) and not Spec.isPositive(math.huge) and not Spec.isPositive(0) and not Spec.isPositive("1"))
@@ -232,6 +237,170 @@ local flat = DiningTable.defaults(u)
 flat.heightCm = 8
 local _, flatErr = DiningTable.build(flat)
 check("table rejects top and apron taller than the table", flatErr == "TopAndApronExceedHeight")
+
+end
+
+-- Genres: Checkpoints (obby and racing)
+do
+local lapConfig: Checkpoints.Config = { checkpoints = 3, laps = 2, minSplitSeconds = 1 }
+check("checkpoint config is valid", Checkpoints.validate(lapConfig) == nil)
+check("zero checkpoints is invalid", Checkpoints.validate({ checkpoints = 0, laps = 1, minSplitSeconds = 0 }) == "InvalidCheckpoints")
+check("fractional laps is invalid", Checkpoints.validate({ checkpoints = 3, laps = 1.5, minSplitSeconds = 0 }) == "InvalidLaps")
+check("negative split is invalid", Checkpoints.validate({ checkpoints = 3, laps = 1, minSplitSeconds = -1 }) == "InvalidMinSplit")
+check("NaN split is invalid", Checkpoints.validate({ checkpoints = 3, laps = 1, minSplitSeconds = nan }) == "InvalidMinSplit")
+
+local function reachOk(run: Checkpoints.Run, index: number, now: number): Checkpoints.Run
+	local updated, err = Checkpoints.reach(run, lapConfig, index, now)
+	assert(updated, err)
+	return updated
+end
+
+local start = Checkpoints.newRun(0)
+local _, skipErr = Checkpoints.reach(start, lapConfig, 2, 5)
+check("skipping a checkpoint is refused", skipErr == "OutOfOrder")
+local _, fastErr = Checkpoints.reach(start, lapConfig, 1, 0.5)
+check("a too fast split is refused", fastErr == "TooFast")
+local _, zeroIndexErr = Checkpoints.reach(start, lapConfig, 0, 5)
+local _, highIndexErr = Checkpoints.reach(start, lapConfig, 4, 5)
+local _, fractionErr = Checkpoints.reach(start, lapConfig, 1.5, 5)
+local _, nanIndexErr = Checkpoints.reach(start, lapConfig, nan, 5)
+check("invalid checkpoint indexes are refused", zeroIndexErr == "InvalidIndex" and highIndexErr == "InvalidIndex" and fractionErr == "InvalidIndex" and nanIndexErr == "InvalidIndex")
+
+local atOne = reachOk(start, 1, 10)
+check("reaching the next checkpoint advances", atOne.next == 2 and Checkpoints.lastReached(atOne, lapConfig) == 1)
+check("reach never mutates the input run", start.next == 1 and start.lastTime == 0 and #start.lapTimes == 0)
+local _, backwardsErr = Checkpoints.reach(atOne, lapConfig, 2, 5)
+check("a clock that went backwards is refused", backwardsErr == "ClockWentBackwards")
+
+local lapOne = reachOk(reachOk(atOne, 2, 20), 3, 30)
+check("closing the lap records its time and wraps", lapOne.lap == 2 and lapOne.next == 1 and lapOne.lapTimes[1] == 30)
+check("respawn after a lap points at the last checkpoint", Checkpoints.lastReached(lapOne, lapConfig) == 3)
+local done = reachOk(reachOk(reachOk(lapOne, 1, 40), 2, 50), 3, 55)
+check("the final lap finishes the run", done.finished and done.totalTime == 55 and #done.lapTimes == 2)
+check("best lap is the fastest lap", Checkpoints.bestLap(done) == 25)
+local _, finishedErr = Checkpoints.reach(done, lapConfig, 1, 60)
+check("a finished run accepts nothing more", finishedErr == "Finished")
+local obby: Checkpoints.Config = { checkpoints = 2, laps = 1, minSplitSeconds = 0 }
+local obbyDone = Checkpoints.reach(Checkpoints.newRun(0), obby, 1, 1)
+check("an obby run before the last stage respawns at the previous stage", obbyDone ~= nil and Checkpoints.lastReached(obbyDone, obby) == 1)
+check("a new run respawns at the start", Checkpoints.lastReached(start, lapConfig) == 0)
+
+end
+
+-- Genres: Admin
+do
+local registry: Admin.Registry = {
+	kick = { minRank = 2, minArgs = 1, maxArgs = 2, targetsPlayer = true },
+	announce = { minRank = 3, minArgs = 1, maxArgs = 8, targetsPlayer = false },
+	help = { minRank = 0, minArgs = 0, maxArgs = 0, targetsPlayer = false },
+}
+local parsed = Admin.parse(":kick bob griefing")
+check("parse splits name and args", parsed ~= nil and parsed.name == "kick" and #parsed.args == 2 and parsed.args[1] == "bob")
+local quoted = Admin.parse(':announce "server restarts soon" now')
+check("quotes group words", quoted ~= nil and #quoted.args == 2 and quoted.args[1] == "server restarts soon")
+local upper = Admin.parse(":KICK bob")
+check("command names are lowercased", upper ~= nil and upper.name == "kick")
+local _, noPrefixErr = Admin.parse("kick bob")
+local _, emptyErr = Admin.parse(":   ")
+local _, longErr = Admin.parse(":" .. string.rep("a", 250))
+local _, controlErr = Admin.parse(":kick bob\nannounce hi")
+local _, quoteErr = Admin.parse(':announce "oops')
+local _, manyErr = Admin.parse(":help 1 2 3 4 5 6 7 8 9")
+local _, typeErr = Admin.parse(5 :: any)
+check("hostile lines are refused", noPrefixErr == "NoPrefix" and emptyErr == "Empty" and longErr == "TooLong" and controlErr == "ControlCharacter" and quoteErr == "UnclosedQuote" and manyErr == "TooManyArgs" and typeErr == "NotAString")
+
+local okKick = Admin.authorize(registry, 2, 1, ":kick bob")
+check("a ranked actor can act on a lower rank", okKick ~= nil)
+local _, lowRankErr = Admin.authorize(registry, 1, 0, ":kick bob")
+check("a low rank is forbidden", lowRankErr == "Forbidden")
+local _, equalErr = Admin.authorize(registry, 2, 2, ":kick bob")
+local _, higherErr = Admin.authorize(registry, 2, 3, ":kick bob")
+check("an equal or higher rank target is refused", equalErr == "TargetOutranks" and higherErr == "TargetOutranks")
+local _, targetMissingErr = Admin.authorize(registry, 2, nil, ":kick bob")
+check("a targeting command needs a target rank", targetMissingErr == "TargetRequired")
+local _, argCountErr = Admin.authorize(registry, 2, 1, ":kick")
+check("a wrong argument count is refused", argCountErr == "BadArgCount")
+local _, unknownErr = Admin.authorize(registry, 9, nil, ":explode")
+check("an unknown command is refused", unknownErr == "UnknownCommand")
+local _, nanRankErr = Admin.authorize(registry, nan, 0, ":kick bob")
+check("a NaN rank is forbidden", nanRankErr == "Forbidden")
+local entry = Admin.record(7, parsed :: Admin.Command, 100)
+check("an audit entry copies the arguments", entry.actor == 7 and entry.name == "kick" and entry.at == 100 and entry.args ~= (parsed :: Admin.Command).args)
+
+end
+
+-- Genres: Director
+do
+local events: { Director.Event } = {
+	{ id = "knock", weight = 3, cooldown = 30, minTension = 0.2, cost = 0.3 },
+	{ id = "whisper", weight = 1, cooldown = 10, minTension = 0, cost = 0.1 },
+	{ id = "scare", weight = 2, cooldown = 60, minTension = 0.5, cost = 0.7 },
+}
+local directorConfig: Director.Config = { minGap = 5 }
+local calm = Director.newState()
+check("a calm player only gets low tension events", Director.pick(events, calm, directorConfig, 100, 0.5) == "whisper")
+local tense = Director.tick(calm, 10, 0.1, 1)
+check("tension rises with time and stops at the ceiling", tense.tension == 1 and calm.tension == 0 and Director.tick(tense, 100, 0.1, 1).tension == 1)
+
+local counts: { [string]: number } = { knock = 0, whisper = 0, scare = 0 }
+for i = 0, 599 do
+	local id = Director.pick(events, tense, directorConfig, 100, (i + 0.5) / 600)
+	if id ~= nil then
+		counts[id] += 1
+	end
+end
+check("selection follows the weights", counts.knock == 300 and counts.whisper == 100 and counts.scare == 200)
+local _, rollOneErr = Director.pick(events, tense, directorConfig, 100, 1)
+local _, rollNanErr = Director.pick(events, tense, directorConfig, 100, nan)
+check("invalid rolls are refused", rollOneErr == "InvalidRoll" and rollNanErr == "InvalidRoll")
+
+local afterKnock = Director.commit(tense, events[1], 100)
+check("firing releases tension and records the time", near(afterKnock.tension, 0.7) and afterKnock.lastFired.knock == 100 and tense.tension == 1 and tense.lastFired.knock == nil)
+local _, gapErr = Director.pick(events, afterKnock, directorConfig, 103, 0.5)
+check("the global gap blocks back to back events", gapErr == "NoneEligible")
+check("a cooling event is not eligible", #Director.eligible(events, afterKnock, directorConfig, 106) == 2)
+local afterWhisper = Director.commit(afterKnock, events[2], 106)
+check("the same event does not repeat while others are eligible", Director.pick(events, afterWhisper, directorConfig, 120, 0.1) == "scare")
+local soloEvents: { Director.Event } = { events[2] }
+check("a lone event may repeat", Director.pick(soloEvents, afterWhisper, directorConfig, 120, 0.1) == "whisper")
+check("tension never goes below zero", Director.commit(Director.newState(), events[3], 1).tension == 0)
+
+end
+
+-- Genres: Vehicle
+do
+check("an airborne wheel gives no spring force", Vehicle.suspensionForce(-0.1, 0, 50000, 3000) == 0)
+check("spring force follows compression", near(Vehicle.suspensionForce(0.05, 0, 50000, 3000), 2500))
+check("a suspension never pulls", Vehicle.suspensionForce(0.01, -1, 50000, 3000) == 0)
+check("no slip gives no tire force", Vehicle.tireForce(0, 4000, 1.5) == 0)
+check("tire force is odd in slip", near(Vehicle.tireForce(0.1, 4000, 1.5), -Vehicle.tireForce(-0.1, 4000, 1.5)))
+check("tire force scales with load", near(Vehicle.tireForce(0.1, 8000, 1.5), 2 * Vehicle.tireForce(0.1, 4000, 1.5)))
+check("no load gives no tire force", Vehicle.tireForce(0.1, 0, 1.5) == 0 and Vehicle.tireForce(0.1, -500, 1.5) == 0)
+local bestForce, withinLimit = 0, true
+for i = -1000, 1000 do
+	local force = Vehicle.tireForce(i / 1000, 4000, 1.5)
+	bestForce = math.max(bestForce, force)
+	if math.abs(force) > 1.5 * 4000 + 1e-9 then
+		withinLimit = false
+	end
+end
+check("tire force never exceeds mu times load", withinLimit)
+check("tire force peaks at mu times load", near(bestForce, 6000) or math.abs(bestForce - 6000) < 1)
+check("a tire past its limit gives less than at the peak", Vehicle.tireForce(1, 4000, 1.5) < Vehicle.tireForce(0.17, 4000, 1.5))
+local keepX, keepY = Vehicle.frictionCircle(3, 4, 10)
+check("inside the friction circle forces are unchanged", keepX == 3 and keepY == 4)
+local clipX, clipY = Vehicle.frictionCircle(30, 40, 10)
+check("outside the friction circle forces shrink to the limit", near(clipX, 6) and near(clipY, 8))
+local zeroX, zeroY = Vehicle.frictionCircle(0, 0, 10)
+check("a zero force stays zero", zeroX == 0 and zeroY == 0)
+check("slip angle is zero when driving straight", Vehicle.slipAngle(20, 0) == 0)
+check("slip angle follows lateral speed", near(Vehicle.slipAngle(20, 2), math.atan2(2, 20)) and near(Vehicle.slipAngle(-20, 2), math.atan2(2, 20)))
+check("slip angle is finite at a standstill", Spec.isFinite(Vehicle.slipAngle(0, 0)) and Spec.isFinite(Vehicle.slipAngle(0, 1)))
+check("downforce grows with the square of speed", near(Vehicle.downforce(Vehicle.AIR_DENSITY, 3, 80), 4 * Vehicle.downforce(Vehicle.AIR_DENSITY, 3, 40)))
+local power = 600000
+local vmax = Vehicle.topSpeed(power, Vehicle.AIR_DENSITY, 0.9)
+check("drag power at top speed equals engine power", math.abs(Vehicle.drag(Vehicle.AIR_DENSITY, 0.9, vmax) * vmax - power) < 1e-3)
+end
 
 print(`{checks - failures}/{checks} checks passed`)
 if failures > 0 then

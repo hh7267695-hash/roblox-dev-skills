@@ -39,6 +39,8 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 | Unit tests, QA cheat remotes, bug reproduction, multi-client test plans | `roblox-testing` | `roblox-production-review` for independent signoff, `roblox-performance` for measurement |
 | Independent release, visual, gameplay or cross-domain review | `roblox-production-review` | Load the owner's detail only for findings being assessed |
 
+When the brief names a genre or a whole game (obby with admin tools, realistic horror, formula-style racing, tycoon), open the [genre blueprints](genre-blueprints.md) for the skill order, the tested module to reuse and the smallest slice.
+
 ## Worked routing decisions
 
 - **Realistic multiplayer horror with frequent jumpscares.** Establish creative direction, level loop, horror pacing, architecture and client authority first. Add director, NPC, first-person, creature, animation, modeling, materials, lighting, audio and UI where the representative sequence needs each. Security and performance define constraints as contracts are fixed. Review layout, encounter, connection, reduced-intensity mode and device presentation against the same build.

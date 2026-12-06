@@ -19,10 +19,19 @@ The `building/` folder holds parametric part builders that return plain specs, s
 | [DiningTable](building/DiningTable.luau) | Top, legs and aprons that meet exactly, fit checks | `roblox-building` |
 | [Apply](building/studio/Apply.luau) | Studio-only idempotent applier. Needs the Roblox API, so CI does not analyze it. Run in Studio 0.749 on 2026-12-06: built a door, stairs and table (58 parts), audit clean, rerun left one model | `roblox-building` |
 
+The `genres/` folder holds the tested cores that [genre blueprints](../orchestration/genre-blueprints.md) reuse:
+
+| Module | Shows | Skill |
+| --- | --- | --- |
+| [Checkpoints](genres/Checkpoints.luau) | Ordered checkpoints, laps, a minimum split time against teleport skips, respawn index, immutable runs | `roblox-level-design`, `roblox-racing` |
+| [Admin](genres/Admin.luau) | Command parsing with quotes, hostile line rejection, rank checks, target rank rule, audit entry | `roblox-security` |
+| [Director](genres/Director.luau) | Tension, weighted event choice, cooldowns, a global gap and repeat prevention with an injected roll | `roblox-horror-director` |
+| [Vehicle](genres/Vehicle.luau) | One-way suspension, saturating tire curve, friction circle, slip angle, downforce, drag and top speed in SI units | `roblox-physics`, `roblox-racing` |
+
 Tests live in [tests/run.luau](../tests/run.luau). With the Luau CLI installed, run them from the repository root:
 
 ```powershell
-luau-analyze examples/pure-core/*.luau examples/building/*.luau tests/run.luau
+luau-analyze examples/pure-core/*.luau examples/building/*.luau examples/genres/*.luau tests/run.luau
 luau tests/run.luau
 ```
 
