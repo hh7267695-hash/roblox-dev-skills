@@ -11,5 +11,6 @@ Copy the records relevant to a future game's workflow. Blank fields intentionall
 - [ART_BIBLE.md](ART_BIBLE.md) fixes the checkable visual rules.
 - [ASSET_REGISTRY.md](ASSET_REGISTRY.md) prevents regenerating or duplicating assets.
 - [CAPABILITIES.md](CAPABILITIES.md) records which tools were verified, with cost class and date.
+- [INVARIANTS.md](INVARIANTS.md) is a short card of rules that must survive context compaction and new sessions.
 
 Keep every record short and current. Each entry names the revision or date it was true for. When the source it describes changes, recheck the entry before relying on it.

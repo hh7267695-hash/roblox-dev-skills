@@ -6,7 +6,7 @@ Read this when designing currencies, sinks, pricing, Robux products, events, ana
 
 1. List every **source** (how value enters) and **sink** (how it leaves) per currency. Estimate rate per minute of typical play for new, mid and late players.
 2. Define what a currency buys. A currency without meaningful sinks inflates. A currency without sources the player can see feels like a paywall.
-3. Model in a spreadsheet before tuning in game: time-to-unlock for each item tier, accumulated surplus after one week, and the effect of the most efficient strategy.
+3. Model before tuning in game: time-to-unlock for each item tier, accumulated surplus after one week, and the effect of the most efficient strategy. `python scripts/economy_pacing.py MODEL.json` computes these and flags unreachable items, price jumps, week-one surplus and dominant low-risk routes. Copy `scripts/economy_pacing.example.json` as a starting model.
 4. Fix one dominant variable at a time. Record the hypothesis and the metric expected to change.
 
 | Symptom | Likely cause | Correction |

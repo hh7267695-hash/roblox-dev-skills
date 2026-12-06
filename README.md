@@ -42,7 +42,7 @@ The orchestrator picks an execution mode, determines the delivery tier, selects 
 | [Orchestration](orchestration/) | Intent, skill activation, dependency order and acceptance planning |
 | [Specialist roles](agents/) | Portable expertise contracts and native profile mappings |
 | [Integrations](integrations/) | Codex, Claude Code, Studio MCP, Blender, Rojo and other tooling |
-| [Quality](quality/) and [workflows](workflows/) | Review, debugging, evidence, validation and corrections |
+| [Quality](quality/) and [workflows](workflows/) | Review gate, debugging, evidence, validation and corrections |
 | [Templates](templates/) | Project state, decisions, issues, skill usage, quality reports, art bible, asset registry, capabilities and changelog |
 | [Examples](examples/) and [tests](tests/) | Dependency-free Luau modules for validation, rate limiting, migrations and motion, with standalone tests and CI |
 | [Benchmarks](benchmarks/) and [scripts](scripts/) | Optional efficiency comparison, static library check and skill installer |

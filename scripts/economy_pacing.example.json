@@ -1,0 +1,25 @@
+{
+  "currency": "Coins",
+  "sessions_per_day": 2,
+  "minutes_per_session": 20,
+  "target_minutes_per_item": { "min": 3, "max": 60 },
+  "max_price_ratio_between_items": 4,
+  "stages": {
+    "new": { "earn_per_min": 30, "sink_per_min": 5 },
+    "mid": { "earn_per_min": 90, "sink_per_min": 30 },
+    "late": { "earn_per_min": 250, "sink_per_min": 120 }
+  },
+  "items": [
+    { "name": "Wooden Rod", "price": 200, "stage": "new" },
+    { "name": "Iron Rod", "price": 600, "stage": "new" },
+    { "name": "Boat", "price": 4500, "stage": "mid" },
+    { "name": "Deep Sea Rod", "price": 12000, "stage": "mid" },
+    { "name": "Golden Net", "price": 90000, "stage": "late" }
+  ],
+  "routes": [
+    { "name": "Shallows", "earn_per_min": 30, "risk": 0.0 },
+    { "name": "Reef", "earn_per_min": 45, "risk": 0.2 },
+    { "name": "Cave", "earn_per_min": 80, "risk": 0.7 },
+    { "name": "Dock exploit loop", "earn_per_min": 110, "risk": 0.0 }
+  ]
+}
