@@ -17,4 +17,4 @@ Use this when the result is made of Studio parts and a script generates it. Use 
 
 Open the [building contract](references/building-contract.md) for detail tiers per object, form rules, generator rules and the capture protocol. Open [tabletop sets](references/tabletop.md) for chess, okey and card tables, including hidden information and rule tests.
 
-Report evidence by level from [quality gates](../../../quality/gates.md). A builder that passes `luau tests/run.luau` is Function verified for its geometry only. Look, fit and playability stay unverified until captures and a walk-through exist. The Studio applier has not been run in Studio unless a session records it.
+Report evidence by level from [quality gates](../../../quality/gates.md). A builder that passes `luau tests/run.luau` is Function verified for its geometry only. Look, fit and playability stay unverified until captures and a walk-through exist. The Studio applier ran once in Studio 0.749 (2026-12-06) in Edit mode. Opening animation, Play mode and collision behavior were not exercised.

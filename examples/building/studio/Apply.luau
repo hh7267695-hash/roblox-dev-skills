@@ -1,7 +1,8 @@
 --!strict
 -- Studio-only applier: turns a list of Spec tables into anchored parts.
 -- It needs the Roblox API, so it is NOT analyzed or run by the standalone Luau
--- CI. It was authored from the documented API and has not been run in Studio.
+-- CI. It ran once in Studio 0.749 (Edit mode, 2026-12-06): parts matched specs and
+-- a rerun replaced the previous model. Play mode was not exercised.
 -- Paste it after the builder you need, because execute_luau calls share no state.
 
 local CollectionService = game:GetService("CollectionService")

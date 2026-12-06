@@ -49,7 +49,7 @@ The orchestrator picks an execution mode, determines the delivery tier, selects 
 | [Benchmarks](benchmarks/) and [scripts](scripts/) | Optional efficiency comparison, static library check and skill installer |
 | [Research](docs/research.md) | Technical sources, access limitations and update rules |
 
-Source-only sessions can plan, edit and review files within project permissions. Studio and Blender workflows require separately configured and authorized tools. Runtime, visual quality, client discovery and subagent behavior are recorded as unverified for this library release. The example Luau modules are checked by the CI workflow, not by a local run in the authoring session. The repository's current review is editorial. [Studio MCP](integrations/roblox-studio-mcp.md) [Blender](integrations/blender.md)
+Source-only sessions can plan, edit and review files within project permissions. Studio and Blender workflows require separately configured and authorized tools. Runtime, visual quality, client discovery and subagent behavior are recorded as unverified for this library release. The example Luau modules pass the CI workflow and were also run in Roblox Studio 0.749 on 2026-12-06 (84 checks, plus a one-time build of a door, stairs and table). Play-mode behavior and animation are still unverified. The repository's current review is editorial. [Studio MCP](integrations/roblox-studio-mcp.md) [Blender](integrations/blender.md)
 
 ## Install and check
 

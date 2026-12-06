@@ -17,7 +17,7 @@ The `building/` folder holds parametric part builders that return plain specs, s
 | [Door](building/Door.luau) | Frame, leaf, hinges and handles, hinge axis for animation, parameter validation | `roblox-building` |
 | [Stairs](building/Stairs.luau) | Equal risers from a total rise, the 2 x riser + tread comfort rule, sloped stringers and rails | `roblox-building` |
 | [DiningTable](building/DiningTable.luau) | Top, legs and aprons that meet exactly, fit checks | `roblox-building` |
-| [Apply](building/studio/Apply.luau) | Studio-only idempotent applier. Needs the Roblox API, so it is not analyzed by CI and has not been run in Studio | `roblox-building` |
+| [Apply](building/studio/Apply.luau) | Studio-only idempotent applier. Needs the Roblox API, so CI does not analyze it. Run in Studio 0.749 on 2026-12-06: built a door, stairs and table (58 parts), audit clean, rerun left one model | `roblox-building` |
 
 Tests live in [tests/run.luau](../tests/run.luau). With the Luau CLI installed, run them from the repository root:
 
@@ -26,7 +26,7 @@ luau-analyze examples/pure-core/*.luau examples/building/*.luau tests/run.luau
 luau tests/run.luau
 ```
 
-The CI workflow runs the same two commands. Until a run has passed, treat these modules as authored but not verified.
+The CI workflow runs the same two commands. On 2026-12-06 the whole suite (84 checks) also passed inside Roblox Studio 0.749.0.7491426, with each `require("./X")` rewritten to `require(script.Parent.X)`. A change to a module is unverified until the suite is rerun.
 
 Wire a validator into a remote like this. The server owns the price, so the client sends only an item key and a count:
 

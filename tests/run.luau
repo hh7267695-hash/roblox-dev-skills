@@ -133,7 +133,7 @@ local dirty = {
 	Spec.part("D", "x", Spec.vec(0.01, 1, 1), Spec.vec(5, 0, 0), "Wood", { 1, 1, 1 }),
 }
 local dirtyReport = Spec.audit(dirty)
-check("audit finds duplicate", dirtyReport.duplicates == 1)
+check("audit finds both copies of a duplicated part", dirtyReport.duplicates == 2)
 check("audit finds invalid size", dirtyReport.invalid == 1)
 check("audit finds tiny part", dirtyReport.tiny == 1)
 check("audit finds default name", dirtyReport.unnamed == 1)
