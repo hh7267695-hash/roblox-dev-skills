@@ -43,6 +43,14 @@ ULTIMATE still forbids waste: every loaded file, agent and generation must serve
 - Stop after two failed iterations on the same defect and change the approach.
 - Ask before paid calls, uploads, large downloads or model installs.
 
+## Modes with external tools
+
+No mode authorizes spending. A mode only sets how much context and how many agents to use. Paid generation, uploads and publishing always need an approved plan with counts and a ceiling, whatever the mode.
+
+- **ECO.** One request for one asset or effect goes straight to its skill (an icon set to `roblox-icon-design`, an effect to `roblox-advanced-vfx`). Check the capability record, use the cheapest sufficient route and do not open the genre matrix.
+- **SMART.** Use the [capability matrix](../integrations/capability-matrix.md) once, pick routes per asset class and open the [genre matrix](genre-matrix.md) row for the brief's genre. Batch generation into one approved plan.
+- **ULTIMATE.** Run the stages the brief needs, in the order in [intake](intake.md), with parallel specialists on exclusive paths. Keep a spend ledger against the approved ceiling and stop when it is reached.
+
 ## Loop prevention
 
 If the same fix fails twice, stop editing. Re-read the actual error, form a different hypothesis, and gather one discriminating piece of evidence before trying again. Report a blocker instead of cycling.

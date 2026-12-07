@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added oblox-forgegui, oblox-advanced-ui, oblox-icon-design, oblox-advanced-vfx, oblox-advanced-animation and oblox-blender-mcp with twelve references, integrations/forgegui.md, integrations/capability-matrix.md and orchestration/genre-matrix.md.
+- Added the Anti-AI-Slop 2.0 table, icon, tool-produced asset and VFX gates, extended scorecard criteria, visual review steps 7-9 and a stage column in the asset registry.
+- Added seven art roles and two engineering roles with dependencies, acceptance and failure conditions. No new native profiles.
+- ForgeGUI has no upstream license, so only methods-level guidance is included. VFX engine traps are attributed to an MIT source. Neither was run here, see docs/research.md.
 - Introduced the shared Agent Skills library, master orchestrator, routing and specialist roles.
 - Added horror and genre handbooks, technical integration guides, evidence-based quality gates and continuity templates.
 - Documented Codex discovery and Claude Code setup with a manual-reading fallback.

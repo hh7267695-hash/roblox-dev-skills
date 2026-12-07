@@ -9,4 +9,8 @@ Review one continuous route before isolated beauty frames. Capture a neutral ove
 5. **Watch a timed clip.** Inspect approach, anticipation, contact, reaction, transition and recovery. Review camera, audio and VFX both together and separately, then in reduced-intensity settings. Note readable motion and occlusion at intended movement speeds.
 6. **Review UI in context.** Check actual action views with a long locale, platform safe areas, focus navigation and low light. Confirm the frame communicates what the next action does and how failure or delay appears.
 
+7. **Inspect an effect as a timeline.** Hold the anticipation, release, impact and dissipation frames, then watch at full speed in a crowded scene and at the lowest tier. The gameplay cue must survive each view. Check for flashes above a safe rate.
+8. **Inspect an icon or UI family as a set.** Lay the family out together at real and minimum size on every background, in grayscale and in color. Look for outliers in angle, outline, light and weight. For UI, capture each state at two aspect ratios.
+9. **Inspect stylistic consistency across media.** Compare a world capture, a UI screen, an icon, an effect and a character in one board. They should read as one game.
+
 For each finding record the evidence anchor, observed symptom, test conditions, owner, suspected cause and correction. Mark a suspected cause as a hypothesis until isolation or recheck supports it. Use [the correction handbook](anti-ai-slop.md) for common failure patterns and [quality gates](gates.md) for signoff.

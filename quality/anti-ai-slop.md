@@ -44,4 +44,34 @@ Evaluate whether observed choices serve the player and the declared art directio
 | Fake verification | Report claims tests, runtime or visual checks that did not run | Report only executed checks with their output. Mark the rest `Unverified` | Every claim in the report links to evidence or is labeled unverified |
 | Documentation padding | Long summaries repeating the diff, generic advice, marketing tone | State decision, evidence and gaps. Delete sentences that would apply to any project | Each paragraph contains a project-specific fact or decision |
 
+## Anti-AI-Slop 2.0: production presentation and asset rules
+
+Each rule gives the observable symptom, root cause, corrective action, acceptance criteria, the skill that owns the fix and the evidence required. Judge against the project's declared style, and keep a feature the design genuinely needs.
+
+| Symptom | Root cause | Corrective action | Acceptance criteria | Skill | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| Generic UI: the same dark rounded boxes in every game | No UI tokens, so a template fills the gap | Define tokens and a screen-specific composition from the art bible. Remove treatments that carry no state | Each style choice maps to a token and a meaning. Two screens in different genres look different | `roblox-advanced-ui` | Token list and captures of two screens |
+| Generic icons | Icons made one by one, from search results or mismatched prompts | Write family rules and regenerate or redraw outliers | Contact sheet shows one angle, outline, light and palette logic | `roblox-icon-design` | Side-by-side sheet at real and minimum size |
+| Generic environments | Stock kit placed without purpose | Define a kit vocabulary, a history and landmarks. Dress by use | A route capture shows distinct, purposeful spaces | `roblox-art-direction`, `roblox-level-design` | Route recording |
+| Primitive-only modeling where form matters | Stacked blocks used for hero or organic shapes | Use meshes or detailed assemblies for hero assets and keep primitives where the style fits | Hero assets read from three angles with believable form | `roblox-blender-mcp`, `roblox-building` | Multi-angle captures with wireframe |
+| Repetitive map layout | One footprint repeated with new props | Vary enclosure, sightlines and scale at decision points | A map review lists distinct landmarks and route choices | `roblox-level-design` | Top-down map and route capture |
+| Inconsistent art style | Assets from different sources without a bible | Enforce the art bible and restyle outliers | One bible check passes for every asset class on screen | `roblox-art-direction` | Bible checklist with captures |
+| Placeholder assets in a shipped path | Temporary art, text or sound left in | Replace or remove, then search for placeholders | None in shipped paths | `roblox-asset-pipeline` | Registry status and a search result |
+| Fake functionality or fake verification | Success shown without the operation, or checks claimed but not run | Tie state to real results and report only observed evidence | Every claim links to evidence or is marked unverified | `roblox-production-review` | Linked evidence list |
+| Excessive visual noise | Too many equal-contrast elements | Reduce to a hierarchy of one primary and few secondary elements | A squint capture finds the primary cue | `roblox-art-direction` | Grayscale capture |
+| Random particle spam | Emitters with no timeline or role | Assign each layer a phase, role and budget | The timeline names every layer and its purpose | `roblox-advanced-vfx` | Clip and layer list |
+| Poor or weightless animation timing | Linear timing, no anticipation, contact or recovery | Plan key poses, spacing and contact, and match to speed | Frame-step review shows contact, weight and recovery | `roblox-advanced-animation` | Normal-speed and frame-step clips |
+| Empty worlds | Space with no use history or activity | Add use, props with reasons and ambient life by region | Each area has a reason to exist and something to do | `roblox-level-design` | Route capture |
+| Unnecessary gradients | Decoration chosen before meaning | Remove gradients that encode nothing | Each remaining gradient has a stated purpose | `roblox-advanced-ui` | Token list |
+| Unnecessary glow and excessive bloom | Effects applied to everything | Keep glow for state or emphasis and lower bloom to the scene's intent | Glow marks only meaningful elements, and highlights keep detail | `roblox-lighting-vfx`, `roblox-advanced-ui` | Capture with and without glow |
+| Inconsistent typography | Fonts and sizes chosen per screen | Use a type scale with few steps and one body face | Two screens share the scale | `roblox-advanced-ui` | Screen captures |
+| Poor composition | Elements placed without a focal point | Define a focal point, leading lines and balance | A viewer finds the focus in under a second | `roblox-art-direction` | Capture and thumbnail test |
+| Unoptimized assets | Oversized textures, high triangle counts, duplicate files | Right-size, atlas and reuse, and measure | Asset budgets met on the lowest device | `roblox-performance`, `roblox-asset-pipeline` | Budget table and trace |
+| Poor mobile layouts | Designed on a desktop window only | Test the smallest viewport, safe insets and touch targets | Every action reachable and readable on a phone window | `roblox-advanced-ui` | Phone-size captures |
+| Generic naming | `Part`, `Frame1`, `Image` left everywhere | Name objects by role and keep one scheme | The audit finds no default names | `roblox-asset-pipeline` | Audit output |
+| Unfinished gameplay presentation | Mechanics work but feedback, sound and states are missing | Add feedback, states and recovery for each action | A muted capture and a failure case still communicate the result | `roblox-production-review` | Captures of success and failure |
+| Unlicensed or unknown-rights assets | Assets copied from other games or sources with no record | Replace or obtain rights, and record provenance | Every asset row has a source and rights note | `roblox-asset-pipeline` | Registry |
+| Unsupported tool claims | A report says generated, imported or tested without the tool run | State the status of each stage as planned, produced, imported or verified | The report matches the tool logs | `roblox-tooling` | Capability record and logs |
+| Repeating the same effect for every ability | One preset recolored | Give each ability its own silhouette, timing and energy direction | Three abilities are distinguishable in a muted, grayscale clip | `roblox-advanced-vfx` | Clip |
+
 Take one change at a time when investigating causes. Freeze capture settings, inspect the feature under its intended viewing conditions, and recheck the adjacent behavior that originally made the problem easy to miss. [Visual review](visual-review.md)

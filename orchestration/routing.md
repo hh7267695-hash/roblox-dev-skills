@@ -36,10 +36,16 @@ Resolve a skill name to `.agents/skills/<name>/SKILL.md` in the library checkout
 | Spatial audio, mix, cue libraries, music and accessibility | `roblox-audio` | `roblox-horror-design` for authored scare pacing |
 | HUD, menu, input, settings, localization and UI accessibility | `roblox-ui` | `roblox-art-direction` if designing a new visual language |
 | Studio MCP, Rojo, Blender, CLI, generative tools, source and release workflows | `roblox-tooling` | `roblox-asset-pipeline` for individual asset interchange |
+| Game-specific image-based UI, ability bars, inventories, shops, skill trees, quest, matchmaking or loading screens, UI motion | `roblox-advanced-ui` | `roblox-ui` for flows and safe areas, `roblox-icon-design` for icons, `roblox-art-direction` for tokens |
+| Ability, currency, item, upgrade or status icon families, rarity treatment, atlases | `roblox-icon-design` | `roblox-image-generation` for experience icons and prompts, `roblox-advanced-ui` for placement |
+| Timed combat, ability, impact, lightning, explosion, aura, teleport or destruction effects, flipbooks, pooling | `roblox-advanced-vfx` | `roblox-lighting-vfx` for scene light, `roblox-combat` for hit rules, `roblox-performance` for budgets |
+| Character, creature, combat, jumpscare or mechanical animation, rigs, IK, markers, cancellation | `roblox-advanced-animation` | `roblox-characters-animation` for lifecycle, `roblox-blender-mcp` for authoring, `roblox-creature-design` for concept |
+| Blender models, UVs, bakes, rigs, FBX or glTF export, Blender MCP, scale validation | `roblox-blender-mcp` | `roblox-modeling` for requirements, `roblox-asset-pipeline` for import and rights |
+| ForgeGUI MCP, generated GUI art, textures, models or audio from a hosted service, credit limits | `roblox-forgegui` | `roblox-asset-pipeline` for provenance, `roblox-tooling` for connection. Fall back per the [capability matrix](../integrations/capability-matrix.md) |
 | Unit tests, QA cheat remotes, bug reproduction, multi-client test plans | `roblox-testing` | `roblox-production-review` for independent signoff, `roblox-performance` for measurement |
 | Independent release, visual, gameplay or cross-domain review | `roblox-production-review` | Load the owner's detail only for findings being assessed |
 
-When the brief names a genre or a whole game (obby with admin tools, realistic horror, formula-style racing, tycoon), open the [genre blueprints](genre-blueprints.md) for the skill order, the tested module to reuse and the smallest slice.
+When the brief names a genre or a whole game (obby with admin tools, realistic horror, formula-style racing, tycoon), open the [genre blueprints](genre-blueprints.md) for the skill order, the tested module to reuse and the smallest slice, and the [genre matrix](genre-matrix.md) for visual and technical priorities by genre. The [capability matrix](../integrations/capability-matrix.md) says what each tool combination can deliver and how to continue when a tool is missing.
 
 ## Worked routing decisions
 

@@ -21,9 +21,11 @@ A screenshot can establish a frame's appearance. Use a recording or observed run
 | Model | Multi-angle views show silhouette, stable shading, contact, pivots, dimensions and motion clearance. Wireframe, imported collision and deformation evidence cover relevant asset classes. |
 | Material | Neutral and target lighting samples show correct map assignment, coherent scale and plausible surface response. Inspect seams, grazing angles, distance mips and alpha behavior. |
 | Asset integration | Import record identifies source revision, rights holder, dependency IDs and target owner. Confirm moderation and permission status, target-experience loading and a representative reimport if the workflow relies on it. |
-| Lighting and VFX | A moving capture identifies light sources, usable contrast, readability at thresholds and effects hierarchy. Compare target device tiers and reduced effects. |
+| Lighting and VFX | A moving capture identifies light sources, usable contrast, readability at thresholds and effects hierarchy. Compare target device tiers and reduced effects. A designed ability shows its timeline phases, a crowd capture, server-independent damage and cleanup after spam. |
 | Animation | Playback verifies anticipation, contact, transition, looping, event markers and cleanup. Test silhouette and clipping from ordinary cameras, at relevant locomotion speeds. |
 | UI | Keyboard, touch and controller paths reach and leave every meaningful state. Verify focus recovery, safe areas, long strings, feedback, loading and actual backend errors. |
+| Icons and UI art | A family contact sheet at real and minimum size, alpha and edge checks, and a registry row per asset. Every UI state is captured at two aspect ratios, with focus and stray-click checks |
+| Tool-produced assets | Each asset states its stage as planned, produced, imported or verified, with the tool call, job or file as evidence. Spend stayed within the approved plan |
 | Audio | Mix captures at intended levels show intelligible priority cues, plausible direction, transitions and captions or visual alternatives. Stress overlapping events on ordinary speakers/headphones. |
 | Gameplay | A complete loop includes entry, success, failure, retry and exit. Check edge cases such as disconnect, repeated interactions or stale content that affect the loop. |
 | Multiplayer | Server and distinct clients agree on authoritative outcomes under normal and delayed conditions. Test joins, late joins, disconnects, reconnect, streamed clients and ownership changes when relevant. |

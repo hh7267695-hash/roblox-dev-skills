@@ -32,6 +32,22 @@ Treat the requested tier as an outcome. Sequence a full game through representat
 
 For multiplayer horror, expose a shared encounter outcome and a client-local presentation contract before parallel work on AI, camera and audio. For racing, agree on checkpoint order, server finish rules, input/ownership model and greybox lap before producing detailed track assets. For an existing narrow fix, use just the relevant contract rows and one targeted review.
 
+## Production order for a broad brief
+
+A broad brief, such as a whole game with a distinct look, tends to flow through these stages. The order is a guide, not a ritual. Skip any stage the brief or the tools do not need, and run independent stages together.
+
+1. Creative direction and genre analysis ([genre matrix](genre-matrix.md)).
+2. Capability discovery. List callable tools, then fill `CAPABILITIES.md` ([capability matrix](../integrations/capability-matrix.md)).
+3. Art direction and the art bible.
+4. Game design and technical architecture, with authority and persistence contracts.
+5. Asset planning. Check the registry and choose a route per asset class.
+6. Production by class when needed and available: Blender models, approved generated assets, UI, icons, animation, VFX.
+7. Studio integration and assembly.
+8. Performance review, then quality review against the [gates](../quality/gates.md) and [scorecard](../quality/scorecard.md).
+9. Targeted correction, then recheck only what changed.
+
+Short, narrow requests skip most of this. A single icon set goes straight to `roblox-icon-design`. A single effect goes to `roblox-advanced-vfx`. Spend, uploads and publishing need their own authorization at whatever stage they occur.
+
 ## Capability decisions
 
 Source-only work can check syntax through authorized tools, inspect interfaces and prepare reproducible import steps. A connected Studio can establish runtime or visual evidence only to the extent its current tools capture the right session and views. External creation, data mutation, upload, feedback, publication and spending require their own authorization when applicable.

@@ -21,6 +21,15 @@ Inspected the public root and README, repository instructions and skill catalog.
 
 The Java repository's recursive API listing, individual orchestrator source and some deeper pages did not load through the research channel. The current Blender HTML manual/API also returned fetch errors. Blender's official source, the glTF exporter project and Creator Hub interchange documentation were available. The bundled Codex manual fetch failed on local network resolution. Official Codex guide pages were used instead.
 
+## ForgeGUI and VFX/animation sources, 2026-12-07
+
+**ForgeGUI.** Read the public upstream repository (v1.9.7) and its hosted MCP description: API-key scopes, credit-based generation and the tool names the `roblox-forgegui` skill relies on. The repository carries no license file, so nothing was copied. The library holds only original methods-level guidance and an optional integration page. ForgeGUI is never a dependency, its hooks are not imported, keys are never stored in the repository, and paid calls need the user's approval. Tool behavior was read from documentation and has not been run here.
+
+**VFX and animation.** Engine traps in `roblox-advanced-vfx` (Attachment under a Model sitting at the origin, a built-in smoke texture failing to load, the 200,000-character Source limit, tint multiplication, CubicV2 against Cubic easing) are attributed to the MIT-licensed `roblox-vfx-animation` skill by KanzeroG and were not re-measured here. That skill also notes that its bundled Roblox Brain and TabooHarmony material has separate terms, so none of it was reused.
+
+**Blender.** `roblox-blender-mcp` builds on the existing Blender interchange guidance and the Roblox import documentation already cited above. No Blender session was opened for this change.
+
+**Genre blueprints.** `orchestration/genre-matrix.md` routes 19 genres to skills. It is editorial synthesis, not a measured benchmark.
 ## Updating a claim
 
 Locate the exact API, spec, scope or platform requirements that support the statement. Record date, surface/version and any rollout restriction. If upstream references differ, explain the difference and use the tool schema actually available at execution time. Mark uncertain features as conditional and provide a verified alternative. Treat creative heuristics as design methods that require project evidence. Primary craft sources and accessibility criteria where used are linked alongside the relevant guidance.
